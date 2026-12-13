@@ -11,7 +11,7 @@ button,input,textarea,select{font:inherit;color:inherit;border:0;background:none
 @media(max-width:1080px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))}.device:nth-child(3){display:none}.desktop{padding:14px}.stage{gap:14px}}
 @media(max-width:355px){.page{padding-inline:11px}.bar{margin-inline:-11px}.stats>div+div{padding-left:6px}.stats b{font-size:16px}.card{padding-inline:11px}.hero{padding-inline:12px}.big{font-size:32px}.tab button{font-size:11px}.asset h3{font-size:14px}.row{gap:6px}}
 @media print{.bar,.nav,.noprint,.desktop header,.device>.between{display:none!important}.page{max-width:none;padding:0}.card,.hero{break-inside:avoid}*{print-color-adjust:exact}}
-.bar h1{display:flex;align-items:center;gap:10px}.art{right:-2%;width:64%;object-fit:contain}.card .asset .stats small{margin-top:0}.nav .on svg{filter:drop-shadow(0 0 6px #38d5c466)}.page{overflow-wrap:anywhere}.trace{display:block;width:100%;height:106px}.sheet .line,.stack>button{min-width:0}.line>div{min-width:0}.stack{grid-template-columns:minmax(0,1fr)}.bar h1 .org{display:flex;align-items:center;gap:5px}.ring{width:clamp(78px,25vw,103px)}.ring strong{font-size:21px}.hero .grow small{font-size:11px}@media(max-width:355px){.hero .grow .between{flex-wrap:wrap;gap:2px}.hero .big .unit{font-size:10px}.hero .grow .big{font-size:23px!important}.hero .stats b{font-size:15px}.stats .unit{font-size:10px;margin-left:2px}}@media(prefers-reduced-motion:no-preference){.sheet{animation:slide .17s ease-out}@keyframes slide{from{transform:translateY(14px);opacity:.6}}}html{scroll-padding:70px 0 90px}.toast{pointer-events:none}</style></head><body><div id="app"></div><div id="overlay"></div><div id="notice" role="status"></div><script>
+.bar h1{display:flex;align-items:center;gap:10px}.art{right:-2%;width:64%;object-fit:contain}.card .asset .stats small{margin-top:0}.nav .on svg{filter:drop-shadow(0 0 6px #38d5c466)}.page{overflow-wrap:anywhere}.trace{display:block;width:100%;height:106px}.sheet .line,.stack>button{min-width:0}.line>div{min-width:0}.stack{grid-template-columns:minmax(0,1fr)}.bar h1 .org{display:flex;align-items:center;gap:5px}.ring{width:clamp(78px,25vw,103px)}.ring strong{font-size:21px}.hero .grow small{font-size:11px}@media(max-width:355px){.hero .grow .between{flex-wrap:wrap;gap:2px}.hero .big .unit{font-size:10px}.hero .grow .big{font-size:23px!important}.hero .stats b{font-size:15px}.stats .unit{font-size:10px;margin-left:2px}}@media(prefers-reduced-motion:no-preference){.sheet{animation:slide .17s ease-out}@keyframes slide{from{transform:translateY(14px);opacity:.6}}}html{scroll-padding:70px 0 90px}.toast{pointer-events:none}.flags{margin:9px 0 6px}.switcher{font-size:16px;padding:7px;width:auto}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.filters select{font-size:13px;padding:10px 6px}.filters select:first-child:nth-last-child(odd){grid-column:1/-1}.barplot{height:154px;display:flex;align-items:end;gap:0;background:repeating-linear-gradient(0deg,#203450 0 1px,transparent 1px 36px);touch-action:pan-y}.barplot i{flex:1;border-right:.3px solid #0b1929}.rating{display:grid;grid-template-columns:1.7fr 1fr 42px;align-items:center;font-size:12px;gap:6px;margin-top:12px}.rating b{text-align:right}.rating meter{width:100%;height:14px}.rating meter::-webkit-meter-optimum-value{background:linear-gradient(90deg,#388aff,#47d6e4)}.share{width:122px;margin:8px auto 18px}.gauge{width:196px;height:98px;margin:8px auto;overflow:hidden;background:conic-gradient(from 270deg at 50% 100%,#51e4b4 45deg,#75acff 45deg 90deg,#ffbf69 90deg 135deg,#ff787f 135deg 180deg,transparent 180deg);border-radius:100px 100px 0 0;position:relative}.gauge:before{content:'';position:absolute;inset:18px 18px 0;background:var(--card);border-radius:90px 90px 0 0}.gauge div{height:74px;width:4px;background:white;position:absolute;left:96px;bottom:0;transform-origin:bottom;border-radius:100% 100% 0 0}.avatar63{margin:0;cursor:pointer;display:grid;justify-items:center;gap:4px}.avatar63 img,.avatar63 svg{width:48px;height:48px;border-radius:50%;background:#193350;object-fit:cover}.avatar63 svg{padding:12px}.avatar63 small{color:var(--a)}.station small b{color:#e1ecff}.page>.card+.stack{margin-top:12px}.card .tab:first-child{margin-top:0}.plot{height:auto;aspect-ratio:300/148}.asset .gap{margin-top:12px}.hero .kv{border-color:#ffffff1d}.bar .org{font-size:16px}.card .kv{align-items:center}.card .kv span{flex:0 1 auto}.card .kv b{flex-shrink:0;max-width:64%}@media(max-width:360px){.kv{font-size:12px}.rating{font-size:11px}.bar .org{font-size:14px}.hero .grow small{font-size:10px}.barplot i{border:0}}</style></head><body><div id="app"></div><div id="overlay"></div><div id="notice" role="status"></div><script>
 'use strict';
 const paths={bolt:'m14 2-10 12h7l-1 8 10-13h-7z',home:'M3 10 12 3l9 7v10h-6v-6H9v6H3z',alarm:'M12 3 2 20h20z M12 9v5m0 2v1',report:'M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8m-8 4h6',user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21a8 8 0 0 1 16 0',bell:'M5 16h14l-2-3V9a5 5 0 0 0-10 0v4z M10 20h4',org:'M3 20V8h7V3h8v17z M6 11v1m0 3v1m8-10v2m0 3v2m0 3v2',down:'m6 9 6 6 6-6',next:'m9 5 7 7-7 7',back:'m15 5-7 7 7 7',pin:'m9 3 9 3-3 3v4l2 3-11-3 4-2 1-4z M10 14l-3 7',battery:'M3 7h16v11H3z M21 10v5 M6 10v5m4-5v5m4-5v5',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',pulse:'M2 13h4l3-8 5 14 3-7h5',chart:'M3 3v17h18 M6 15l4-5 4 2 6-7',lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3',check:'m4 12 5 5L20 6',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 6v6l4 2',book:'M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3z',exit:'M10 3H4v18h6 M9 12h12m-5-5 5 5-5 5',filter:'M3 6h18M6 12h12m-9 6h6',temp:'M9 14V6a3 3 0 0 1 6 0v8a5 5 0 1 1-6 0',mail:'M3 5h18v14H3z M3 6l9 7 9-7'};
 const I=(k)=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
@@ -21,7 +21,7 @@ const art='data:image/webp;base64,UklGRgKrAQBXRUJQVlA4WAoAAAAgAAAACwMABwIASUNDUM
 const $=id=>document.getElementById(id),escapeText=v=>String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const key='lian63.demo.1',defaults=()=>({org:0,pins:[0],events:{},read:[],prefs:[true,true,true],name:'林工',favorites:[]});
 let state=JSON.parse(localStorage.getItem(key)||'null')||defaults();
-const save=()=>{localStorage.setItem(key,JSON.stringify(state));if(parent!==window)parent.postMessage({kind:'lian63',data:state},'*')};
+const save=()=>{localStorage.setItem(key,JSON.stringify(state));if(parent!==window&&(location.protocol==="file:"||location.ancestorOrigins?.[0]===location.origin))parent.postMessage({kind:'lian63',data:state},'*')};
 const orgs=['全部组织','杭州运营中心','上海运营中心','苏州运营中心'];
 const stations=[['滨江智慧储能站',1,24,3,78,'放电'],['临港新能源储能站',2,32,4,64,'充电'],['苏州工业园储能站',3,16,2,86,'待机'],['钱塘产业园储能站',1,12,2,56,'充电'],['嘉定综合能源站',2,20,2,81,'放电'],['昆山高新储能站',3,24,3,72,'离线']];
 const pad=n=>String(n).padStart(2,'0'),ids=stations.map((_,i)=>String(i)),parts=id=>id.split('-').map(Number),level=id=>parts(id).length-1;
@@ -57,26 +57,100 @@ const line=(k,t,d,js,tail=I('next'))=>B('<span class="symbol">'+I(k)+'</span><di
 const link=(k,t,d,url,tail)=>line(k,t,d,"go('"+url+"')",tail);
 const tabs=(list,n,action)=>'<div class="tab">'+list.map((t,i)=>B(t,action(i),n===i?'on':'')).join('')+'</div>';
 const choices=(list,n,fn)=>list.map((v,i)=>'<option value="'+i+'" '+(n===i?'selected':'')+'>'+v+'</option>').join('');
-let route=location.hash.slice(1)||'home',historyStack=[],mode=0,period=0,metric=0,compare=false,alarmFilter=0,severity=0,stationFilter=0,reportType=0,reportLevel=0,reportStation='',search='',moduleNo=0,cell=0,timer,loginMode=0,sms='',locked=false;
+let route=location.hash.slice(1)||'home',historyStack=[],mode=0,period=0,metric=0,compare=false,alarmFilter=0,severity=0,stationFilter=0,reportLevel=0,timer,loginMode=0,sms='',locked=false;
 const logo='<span class="logo">'+I('bolt')+'</span>',orgButton=()=>B(orgs[state.org]+' '+I('down'),'organizations()','org');
-function go(url){if(url===route)return;historyStack.push([route,scrollY,{mode,period,metric,compare,alarmFilter,severity,moduleNo,cell}]);route=url;mode=period=metric=alarmFilter=severity=moduleNo=cell=0;compare=false;search='';render();scrollTo(0,0)}
-function back(){let [r,y,view]=historyStack.pop()||['home',0];route=r;if(view)({mode,period,metric,compare,alarmFilter,severity,moduleNo,cell}=view);render();scrollTo(0,y)}
+function go(url){if(url===route)return;historyStack.push([route,scrollY,{mode,period,metric,compare,alarmFilter,severity,cellModes,selectedCells,expanded}]);route=url;resetCells();mode=period=metric=alarmFilter=severity=0;compare=false;render();scrollTo(0,0)}
+function back(){let [r,y,view]=historyStack.pop()||['home',0];route=r;if(view)({mode,period,metric,compare,alarmFilter,severity,cellModes,selectedCells,expanded}=view);render();scrollTo(0,y)}
 function bar(t,right='',root=false){return '<header class="bar"><div class="row">'+(root?'':icon('back','back()','返回'))+'<h1>'+t+'</h1></div>'+right+'</header>'}
 function popup(t,body){$('overlay').innerHTML='<div class="shade" onclick="if(event.target===this)dismiss()"><section class="sheet" role="dialog" aria-modal="true"><div class="between"><h2>'+t+'</h2>'+icon('close','dismiss()','关闭')+'</div><div class="gap">'+body+'</div></section></div>'}
 function dismiss(){$('overlay').innerHTML=''}
 function toast(text){$('notice').innerHTML='<div class="toast">'+escapeText(text)+'</div>';clearTimeout(timer);timer=setTimeout(()=>$('notice').innerHTML='',2200)}
 function update(){save();render()}
-function organizations(){popup('切换组织',stack(orgs.map((o,i)=>line('org',o,ids.filter(id=>!i||stations[id][1]===i).length+' 座储能站','state.org='+i+';reportStation="";stationFilter=0;update()',state.org===i?I('check'):''))))}
+function organizations(){popup('切换组织',stack(orgs.map((o,i)=>line('org',o,ids.filter(id=>!i||stations[id][1]===i).length+' 座储能站','state.org='+i+';clearTrees();stationFilter=0;update()',state.org===i?I('check'):''))))}
 function flip(k,n){let a=state[k];state[k]=a.includes(n)?a.filter(x=>x!==n):[n,...a];update()}
 function path(id){return '<div class="path">'+ancestors(id).map(v=>G(title(v),'asset/'+v,'tiny')).join(' / ')+'</div>'}
 function openSearch(){popup('搜索站点与设备','<input id="query" placeholder="名称、组织、设备编号" oninput="results(this.value)"><div id="results" class="gap"></div>');results('');$('query').focus()}
 function results(q){$('results').innerHTML=stack(all.filter(id=>inOrg(id)&&(q.trim()?(full(id)+data(id).code+data(id).org).toLowerCase().includes(q.trim().toLowerCase()):!level(id))).map(id=>link('search',title(id),full(id)+' · '+data(id).code,'asset/'+id)))}
 
-function assetCard(id){
- const d=data(id),pinned=!level(id)&&state.pins.includes(+id),a=pending(id).length;
- const info=!level(id)?d.org+' · '+children(id).length+' 套系统':d.code+(level(id)===1?' · 4 个电池簇':'');
- return '<article class="card station">'+G('<div class="between"><h3>'+(pinned?'<span class="pin">'+I('pin')+'</span>':'')+title(id)+'</h3><div class="row">'+pill(d.status,d.offline?'gold':d.status==='充电'?'blue':'')+I('next')+'</div></div><small>'+info+'</small>'+stats([['额定容量',+d.cap.toFixed(2),'MWh'],['SOC',d.offline?'—':d.soc,'%'],[level(id)===2?'总电压':'当前功率',d.offline?'—':level(id)===2?'1064.2':d.power.toFixed(2),level(id)===2?'V':'MW']]),'asset/'+id,'asset')+'<div class="foot between">'+G(I('alarm')+' 未结告警 '+a,'alarms/'+id,'link '+(a?'gold':'muted'))+'<div class="row">'+G(I('report')+' 最新报告','report/'+id+'/0/0','link')+(!level(id)?B(pinned?'取消置顶':'置顶','flip(\'pins\','+id+')','link muted'):'')+'</div></div></article>'
+
+const grades=['无风险','低风险','中风险','高风险'],gradeColors=['#51e4b4','#75acff','#ffbf69','#ff787f'];
+const online=d=>pill(d.offline?'离线':'在线',d.offline?'gold':'');
+const material=id=>(parts(id)[1]+parts(id)[0])%3===2?'三元锂':'磷酸铁锂';
+function risk(id){
+ const [s,y,c]=parts(id);
+ if(c==null)return Math.max(...children(id).map(risk));
+ if(id==='1-1-0')return 2;
+ return Math.max(0,[3,2,0,1,2,1][s]-y-c);
 }
+const badge=id=>pill(grades[risk(id)],['','blue','gold','red'][risk(id)]);
+const datesOnline=['2025-06-18','2024-11-20','2025-09-01','2026-01-08','2024-12-05','2025-12-26'];
+const days=s=>Math.round((Date.parse('2026-12-13')-Date.parse(datesOnline[s]))/86400000);
+const updated=d=>'2026-12-13 '+(d.offline?'09:12:00':'09:50:00');
+const sitePhotos={};
+function stationInfo(id){
+ const d=data(id),s=d.s,name=title(id),type=['工商业','电网侧','工商业','工商业','电源侧','工商业'][s];
+ return bar('储能站详情')+(sitePhotos[id]?`<img style="width:100%;border-radius:16px" src="${sitePhotos[id]}" alt="${name}实景">`:'')+
+ `<div class="hero"><h2>${name}</h2>${stats([['总装机规模',d.cap,'MWh'],['总功率',d.cap/2,'MW'],['储能系统数',children(id).length,'套']])}</div>`+
+ sec('基本资料')+card(kv('投运日期',datesOnline[s])+kv('储能站简称',name.slice(0,-3))+kv('储能站全称',name)+kv('储能站类型',type+'储能站')+kv('所属组织',d.org))+
+ sec('联系信息')+card(kv('负责人',['林工','陈工','王工'][s%3])+kv('负责人电话','138 **** 26'+pad(s+1))+kv('紧急联系人',['周工','赵工','郭工'][s%3])+kv('紧急联系人电话','139 **** 51'+pad(s+1)))+
+ sec('储能站介绍')+card(`<p class="text">${name}由${d.org}负责运维，配置 ${children(id).length} 套储能系统，设计储能时长 2 小时，主要用于${['园区削峰填谷及负荷管理','区域电网调峰','工业园区用能管理','园区负荷调节','新能源消纳','高新区用电负荷管理'][s]}。</p>`)
+}
+function assetCard(id){
+ const d=data(id),l=level(id),pin=!l&&state.pins.includes(+id),a=pending(id).length;
+ const top=`<div class="between"><h3>${pin?'<span class="pin">'+I('pin')+'</span>':''}${title(id)}</h3>${I('next')}</div>
+ <div class="row wrap flags">${online(d)}${d.offline?'':pill(d.status,'blue')}${badge(id)}</div>
+ <small>${l?d.code+(l===1?' · 4 个电池簇':''):d.org+' · '+children(id).length+' 套系统'}</small>`;
+ const fields=[[l?'额定容量':'装机规模',d.cap,'MWh'],['SOC',d.offline?'—':d.soc,'%'],[l===2?'总电压':'当前功率',d.offline?'—':l===2?volts(id):d.power.toFixed(2),l===2?'V':'MW']];
+ const extra=l?`<div class="between gap"><small>SOH　<b>${d.offline?'—':+d.soh.toFixed(1)+'%'}</b></small><small>今日放电量　<b>${(d.cap*.42).toFixed(2)} MWh</b></small></div>`:`<small class="gap">最新数据　${updated(d)}</small>`;
+ return `<article class="card station">${G(top+stats(fields)+extra,'asset/'+id,'asset')}<div class="between foot">${G(I('alarm')+' 未结告警 '+a,'alarms/'+id,'link '+(a?'gold':'muted'))}<div class="row">${G(I('report')+(l===2?' 分析报告':' 最新报告'),'report/'+id+'/0/0','link')}${!l?B(pin?'取消置顶':'置顶',`flip('pins',${id})`,'link muted'):''}</div></div></article>`
+}
+const volts=id=>material(id)==='三元锂'?710.4:638.4;
+function asset(id){
+ const d=data(id),l=level(id),parentId=ancestors(id)[1];
+ const heading=!l?G(title(id)+I('next'),'info/'+id,'org'):l===1?title(id):`<select class="switcher" aria-label="切换电池簇" onchange="route='asset/'+this.value;resetCells();render();scrollTo(0,0)">${children(parentId).map(k=>`<option value="${k}" ${k===id?'selected':''}>${title(k)}</option>`).join('')}</select>`;
+ const header=bar(heading,icon('star',`flip('favorites','${id}')`,'收藏设备',state.favorites.includes(id)?'on':''))+(!l?`<div class="between path">${d.org}${G('查看储能站详情 '+I('next'),'info/'+id,'link')}</div>`:path(id));
+ const detail=`<section class="hero"><div class="between"><div class="row">${online(d)}${badge(id)}</div><small>${l?material(id):'运行 '+days(d.s)+' 天'}</small></div>
+ <div class="row gap"><div class="ring" style="--p:${d.offline?0:d.soc}%"><div><small>SOC</small><strong>${d.offline?'—':d.soc+'%'}</strong></div></div>
+ <div class="grow"><small>${d.code} · ${d.status}</small><div class="big" style="font-size:28px">${d.offline?'—':(d.power*1000).toFixed(1)}<span class="unit">kW</span></div><small>最新数据 ${updated(d).slice(5)}</small></div></div>
+ ${stats([[l?'额定容量':'装机规模',d.cap,'MWh'],['SOH',d.offline?'—':+d.soh.toFixed(1),'%'],['今日放电',+(d.cap*.42).toFixed(2),'MWh']])}
+ ${l===1?kv('累计充电量',(days(d.s)*d.cap*.78).toFixed(1)+' MWh')+kv('累计放电量',(days(d.s)*d.cap*.71).toFixed(1)+' MWh')+G('近 6 小时趋势 '+I('next'),'six/'+id,'link'):''}</section>`;
+ if(l<2)return header+detail+`<div class="grid gap">${G(I('alarm')+' 未结告警 '+pending(id).length,'alarms/'+id,'btn gold')}${G(I('report')+' 分析报告','library/'+id,'btn on')}</div>`+sec(l?'电池簇':'储能系统',`<small>共 ${children(id).length} 个</small>`)+stack(children(id).map(assetCard))+(!l?curves(id,[0],6):'');
+ return header+detail+G(I('report')+' 查看电池簇分析报告 '+I('next'),'report/'+id+'/0/0','btn full on')+tabs(['实时数据','历史数据','告警信息'],mode,i=>`mode=${i};render()`)+[()=>realtime(id),()=>historyView(id),()=>alarmList(id)][mode]()
+}
+let cellModes,selectedCells,expanded;
+function resetCells(){cellModes=[0,0,0];selectedCells=[0,0,0];expanded=[false,false,false]}
+resetCells();
+function readings(id,k){
+ const seed=all.indexOf(id),high=risk(id),v=volts(id)/192;
+ const range=[[v-.012,v+.012+high*.009],[26.6,high===3?32.8:id==='4-0-2'?42.3:30.6],[9,14+high]][k];
+ const count=[192,128,48][k],peak=[137,71,47][k];
+ return Array.from({length:count},(_,i)=>+(range[0]+(range[1]-range[0])*(i===peak?1:i===1?0:.49+.16*Math.sin(i*.45+seed)+.19*Math.cos(i*2.7+k))).toFixed(k?1:3))
+}
+function distribution(id,k){
+ const vals=readings(id,k),min=Math.min(...vals),max=Math.max(...vals),unit=['V','°C','kPa'][k],noun=['电芯','温度测点','压力测点'][k],sel=Math.min(selectedCells[k],vals.length-1);
+ const color=i=>vals[i]===max?'#ffa866':vals[i]===min?'#79adff':'#45d9c9';
+ const grid=vals.slice(0,expanded[k]?vals.length:48).map((v,i)=>B(i+1,`selectedCells[${k}]=${i};render()`,(i===sel?'selected ':'')+(v===max?'hot':v===min?'blue':''))).join('');
+ const bars=`<div class="barplot" onpointermove="readBar(event,${k})" onclick="readBar(event,${k})">${vals.map((v,i)=>`<i style="background:${color(i)};height:${8+90*(v-min)/(max-min)}%;opacity:${i===sel?1:.74}"></i>`).join('')}</div><div class="between"><small>#1</small><small>#${vals.length}</small></div>`;
+ return sec(['单体电压分布','温度测点分布','薄膜压力分布'][k],`<small>${vals.length} 个</small>`)+card(tabs(['方格','柱形图'],cellModes[k],i=>`cellModes[${k}]=${i};render()`)+
+ `<div class="between">${B('最低 '+min+' '+unit,`locate(${k},${vals.indexOf(min)})`,'link blue')}${B('最高 '+max+' '+unit,`locate(${k},${vals.indexOf(max)})`,'link gold')}</div>`+
+ (cellModes[k]?bars:`<div class="cells">${grid}</div>`+(vals.length>48?B(expanded[k]?'收起':'展开全部 '+vals.length+' 个',`expanded[${k}]=!expanded[${k}];render()`,'link'):''))+
+ `<div class="kv" id="value${k}"><span>${noun} #${sel+1}</span><b>${vals[sel]} ${unit}</b></div>`)
+}
+function locate(k,i){selectedCells[k]=i;expanded[k]=i>=48;render();$('value'+k).scrollIntoView({block:'nearest'})}
+function readBar(e,k){
+ const box=e.currentTarget.getBoundingClientRect(),vals=readings(route.split('/')[1],k);
+ const i=Math.max(0,Math.min(vals.length-1,Math.floor((e.clientX-box.left)/box.width*vals.length)));
+ selectedCells[k]=i;
+ $('value'+k).innerHTML=`<span>${['电芯','温度测点','压力测点'][k]} #${i+1}</span><b>${vals[i]} ${['V','°C','kPa'][k]}</b>`;
+ for(const [j,el] of Array.from(e.currentTarget.children).entries())el.style.opacity=j===i?1:.55
+}
+function realtime(id){
+ const d=data(id),v=readings(id,0),t=readings(id,1);
+ if(d.offline)return card(online(d)+`<p class="text gap">最后通信 ${updated(d)}，实时采集已暂停。</p>`+G('查看通信告警','alarms/5','btn full'));
+ return card(online(d)+stats([['总电压',volts(id),'V'],['总电流',(d.power*1e6/volts(id)).toFixed(1),'A'],['绝缘电阻','2.8','MΩ']])+kv('最高 / 最低单体电压',Math.max(...v)+' / '+Math.min(...v)+' V')+kv('最高 / 最低温度',Math.max(...t)+' / '+Math.min(...t)+' °C')+
+ `<div class="between gap"><small>最大温差　<em>${(Math.max(...t)-Math.min(...t)).toFixed(1)} °C</em></small><small>最大压差　<em>${Math.round((Math.max(...v)-Math.min(...v))*1000)} mV</em></small></div>`)+[0,1,2].map(k=>distribution(id,k)).join('')
+}
+
 function home(){
  const ss=ids.filter(inOrg),online=ss.filter(id=>!data(id).offline),cap=ss.reduce((a,id)=>a+data(id).cap,0),p=pending(),filtered=ss.filter(id=>[true,pending(id).length>0,data(id).offline,state.pins.includes(+id)][stationFilter]);
  const rank=id=>state.pins.includes(+id)?state.pins.indexOf(+id):99;
@@ -86,57 +160,128 @@ function home(){
  sec('储能站 <small>'+filtered.length+' 座</small>',G(I('chart')+' 运营统计','stats','link'))+
  tabs(['全部','有告警','离线','已置顶'],stationFilter,i=>'stationFilter='+i+';render()')+stack(filtered.sort((a,b)=>rank(a)-rank(b)).map(assetCard))
 }
-function asset(id){
- const d=data(id),cluster=level(id)===2;
- const header=bar(title(id),icon('star',"flip('favorites','"+id+"')",'收藏设备',state.favorites.includes(id)?'on':''))+path(id);
- const detail='<div class="hero"><div class="row"><div class="ring" style="--p:'+(d.offline?0:d.soc)+'%"><div><small>SOC</small><strong>'+(d.offline?'—':d.soc+'%')+'</strong></div></div><div class="grow"><div class="between">'+pill(d.status,d.offline?'gold':'')+'<small>'+d.code+'</small></div><div class="big" style="font-size:28px">'+(d.offline?'—':(d.power*1000).toFixed(1))+'<span class="unit">kW</span></div><small>'+(d.offline?'最后通信 09:12':'当前功率 · 09:50 更新')+'</small></div></div>'+stats([['额定容量',+d.cap.toFixed(2),'MWh'],['SOH',d.offline?'—':+d.soh.toFixed(1),'%'],['今日放电',+(d.cap*.42).toFixed(2),'MWh']])+'</div>';
- if(!cluster)return header+detail+'<div class="grid gap">'+G(I('alarm')+' 未结告警 '+pending(id).length,'alarms/'+id,'btn gold')+G(I('report')+' 分析报告','report/'+id+'/0/0','btn on')+'</div>'+sec(level(id)?'电池簇':'储能系统','<small>共 '+children(id).length+' 个</small>')+stack(children(id).map(assetCard))+sec('功率趋势')+chart(id,3);
- return header+detail+tabs(['实时数据','历史数据','告警信息','分析报告'],mode,i=>'mode='+i+';render()')+[()=>realtime(id),()=>historyView(id),()=>alarmList(id),()=>reportRows([id])][mode]()
+
+const palette=['#51e4d3','#7bafff','#ffbf69','#c99fff','#fc8495','#5fc3f4'];
+let plots=[];
+function plot(name,unit,labels,lines){
+ const index=plots.push({labels,lines,unit})-1,n=labels.length;
+ const values=lines.flatMap(l=>l[1]).filter(v=>v!=null),lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||1;
+ const x=i=>40+252*i/(n-1),y=v=>116-96*(v-lo)/span;
+ const graph=lines.map(([label,arr],j)=>`<polyline stroke="${palette[j]}" stroke-width="${n>500?1.3:2}" stroke-linejoin="round" fill="none" points="${arr.map((v,i)=>v==null?'':x(i).toFixed(2)+','+y(v).toFixed(2)).join(' ')}"/>`).join('');
+ const ticks=[0,.5,1].map(f=>`<text x="0" y="${y(lo+span*f)+3}">${+(lo+span*f).toFixed(hi<5?3:1)}</text><path d="M40 ${y(lo+span*f)}H292" stroke="#324561" stroke-dasharray="3 4"/><text x="${40+252*f}" y="139" text-anchor="${f===0?'start':f===1?'end':'middle'}">${labels[Math.round((n-1)*f)]}</text>`).join('');
+ return `<div class="card gap"><div class="between"><h3>${name}</h3><small>${unit}</small></div><svg class="plot" viewBox="0 0 300 148" font-size="10" fill="#a3b6ce" onpointermove="probe(event,${index})" onclick="probe(event,${index})">${ticks}${graph}<line x1="292" x2="292" y1="12" y2="120" stroke="#b1c3db" opacity=".5"/></svg><div class="legend" id="probe${index}">${legendAt(index,n-1)}</div></div>`
 }
-function realtime(id){
- const d=data(id),hot=id==='0-0-0',high=id==='4-0-2';
- if(d.offline)return card('<h3>通信中断，实时数据暂停</h3><p class="text">最后通信时间 09:12，历史数据可在上方查询。</p>'+G('查看通信告警','alarms/5','btn full'));
- const max=hot?32.8:high?42.3:30.6,min=hot?26.6:high?38.5:26.8;
- const n=moduleNo*32+cell,temperature=i=>i===71?max:i===2?min:+(min+(max-min)*(.15+(i*17%53)/80)).toFixed(1);
- return card('<div class="between"><h3>电气参数</h3>'+pill('BMS 在线')+'</div>'+stats([['总电压','1064.2','V'],['总电流',(d.power*1e6/1064.2).toFixed(1),'A'],['绝缘电阻','2.8','MΩ']])+kv('最高 / 最低单体电压',id==='1-1-0'?'3.610 / 3.318 V':'3.342 / 3.318 V')+kv('最高 / 最低温度',max+' / '+min+' °C')+kv('单体温差','<span class="'+(hot?'gold':'')+'">'+(max-min).toFixed(1)+' °C</span>')+kv('主接触器','闭合'))+
- sec('温度测点分布',B('定位最高温 '+I('next'),'moduleNo=2;cell=7;render()','link'))+card('<small>选择模组和测点查看温度</small>'+tabs(['模组 01','模组 02','模组 03','模组 04'],moduleNo,i=>'moduleNo='+i+';cell=0;render()')+'<div class="cells">'+Array.from({length:32},(_,i)=>B(pad(i+1),'cell='+i+';render()',(i===cell?'selected ':'')+(moduleNo===2&&i===7?'hot':''))).join('')+'</div>'+kv('模组 '+pad(moduleNo+1)+' · 测点 '+pad(cell+1),temperature(n)+' °C')+'<small>粉色标记为全簇最高温测点</small>')+sec('设备档案')+card(kv('设备编号',d.code)+kv('电池类型','磷酸铁锂')+kv('接入日期','2025-06-18')+kv('通信协议','Modbus TCP'))
+function legendAt(index,i){
+ const {labels,lines}=plots[index];
+ return labels[i]+' '+lines.map(([name,values],j)=>`<span style="color:${palette[j]}">${name} ${values[i]??'缺测'}</span>`).join('')
 }
-const metricNames=['SOC','总电压','最高温度','功率'],units=['%','V','°C','kW'];
-function series(id,m,prev=false){
- const d=data(id),end=new Date(2026,11,13,9,50),duration=[1,7,30][period],count=[48,56,60][period];
- return Array.from({length:count+1},(_,i)=>{
- let date=new Date(+end-864e5*duration*(1-i/count+Number(prev))),x=i/count,w=x*Math.PI*2*(period+1)+d.s*.47+(prev?.8:0);
- let v=[d.soc-10+9*Math.cos(w)+3*Math.sin(w*3),1064+14*Math.sin(w)+5*Math.cos(w*4),29+2*Math.sin(w)+.8*Math.cos(w*5),d.cap*100*Math.sin(w)*(.75+.2*Math.cos(4*w))][m];
- if(!prev&&i===count)v=[d.soc,1064.2,id==='0-0-0'?32.8:id==='4-0-2'?42.3:30.6,d.power*1000][m];
- return [pad(date.getMonth()+1)+'-'+pad(date.getDate())+' '+pad(date.getHours())+':'+pad(date.getMinutes()),d.offline&&!prev&&i===count?null:+v.toFixed(1)]
+function probe(e,index){
+ if(!plots[index])return;
+ const svg=e.currentTarget,n=plots[index].labels.length;
+ const pos=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+ const i=Math.min(n-1,Math.max(0,Math.round((pos.x-40)/252*(n-1))));
+ for(const attr of ['x1','x2'])svg.querySelector('line').setAttribute(attr,40+252*i/(n-1));
+ $('probe'+index).innerHTML=legendAt(index,i)
+}
+const metrics=['总功率','SOC','总电压','总电流','最高温度','最大压差','最大温差'],units=['kW','%','V','A','°C','mV','°C'],groups=[[0,1],[2,3],[4],[5,6]],hours=[1,6,12,24];
+function trend(id,m,h,previous=false){
+ const d=data(id),v=readings(id,0),temp=readings(id,1);
+ const end=[d.power*1000*(d.status==='充电'?-1:1),d.soc,volts(id),d.power*1e6/volts(id)*(d.status==='充电'?-1:1),Math.max(...temp),Math.round((Math.max(...v)-Math.min(...v))*1000),Math.max(...temp)-Math.min(...temp)][m];
+ return Array.from({length:121},(_,i)=>{
+ const mins=(120-i)*h/2+(previous?h*60:0),w=mins/48;
+ if(d.offline&&mins<38)return null;
+ const base=d.offline?[d.cap*75,d.soc,volts(id),120,30,24,4][m]:end;
+ return +(base+[d.cap*42,7,9,d.cap*42000/volts(id),2,7,1][m]*(Math.sin(w)+.24*Math.sin(4*w)+.12*Math.sin(12*w))).toFixed(2)
  })
 }
-let chartData;
-function chart(id,m){
- const values=series(id,m),other=compare?series(id,m,true):[],allValues=values.concat(other).map(v=>v[1]).filter(v=>v!==null),lo=Math.floor(Math.min(...allValues))-1,hi=Math.ceil(Math.max(...allValues))+1;
- chartData={id,m,values,other};
- const point=(v,i)=>[34+i*264/(values.length-1),124-(v-lo)*108/(hi-lo)];
- const curve=(arr,color)=>'<polyline fill="none" stroke="'+color+'" stroke-width="2.3" stroke-linejoin="round" points="'+arr.map((v,i)=>v[1]===null?'':point(v[1],i).join(',')).join(' ')+'"/>';
- const grid=[0,.5,1].map(f=>'<path d="M34 '+(16+108*f)+'H298" stroke="#304359" stroke-dasharray="3 4"/><text x="0" y="'+(19+108*f)+'">'+Math.round(hi-f*(hi-lo))+'</text>').join('');
- return card('<div class="between"><h3>'+metricNames[m]+' · '+units[m]+'</h3>'+B(compare?'✓ 对比上期':'对比上期','compare=!compare;render()','link')+'</div>'+tabs(['24 小时','7 天','30 天'],period,i=>'period='+i+';render()')+'<div class="legend" id="reading"></div><svg class="plot" viewBox="0 0 308 150" font-size="10" fill="#90a6bf" onpointermove="inspectPoint(event)" onclick="inspectPoint(event)">'+grid+curve(other,'#85a9ff')+curve(values,'#50e5d5')+'<line id="marker" y1="12" y2="125" stroke="#c6e3ff" opacity=".6"/>'+[0,.5,1].map((f,i)=>'<text x="'+(34+f*264)+'" text-anchor="'+['start','middle','end'][i]+'" y="145">'+values[f*(values.length-1)][0].slice(period?0:6,period?5:11)+'</text>').join('')+'</svg><small>沿曲线滑动查看采样值</small>'+kv('区间最低 / 最高',Math.min(...allValues.slice(0,values.filter(v=>v[1]!==null).length))+' / '+Math.max(...values.map(v=>v[1]??-Infinity))+' '+units[m]))
+function timeAxis(h){return Array.from({length:121},(_,i)=>{const mins=Math.round(1440+590-(120-i)*h/2)%1440;return pad(Math.floor(mins/60))+':'+pad(mins%60)})}
+function curves(id,list,h,prev=false){
+ return list.map(m=>plot(metrics[m]+'趋势',units[m],timeAxis(h),[['本期',trend(id,m,h)],...(prev?[['上期',trend(id,m,h,true)]]:[])])).join('')
 }
-function inspectPoint(e){
- let {values,other}=chartData,n=values.length-1;
- let x=e?new DOMPoint(e.clientX,e.clientY).matrixTransform(e.currentTarget.getScreenCTM().inverse()).x:298;
- let i=Math.max(0,Math.min(n,Math.round((x-34)*n/264)));
- $('marker').setAttribute('x1',34+i*264/n);$('marker').setAttribute('x2',34+i*264/n);
- $('reading').innerHTML=values[i][0]+' <em>本期 '+(values[i][1]??'缺测')+'</em>'+(other.length?'<span class="blue">上期 '+other[i][1]+'</span>':'')
+function historyView(id){
+ return tabs(['功率/SOC','电压/电流','最高温度','极值数据'],metric,i=>`metric=${i};render()`)+tabs(hours.map(v=>v+'小时'),period,i=>`period=${i};render()`)+
+ `<div class="between">${B(compare?'✓ 对比上期':'对比上期','compare=!compare;render()','link')}${B(I('download')+' 导出 CSV','exportHistory()','link')}</div>`+curves(id,groups[metric],hours[period],compare)
 }
-function historyView(id){return tabs(metricNames,metric,i=>'metric='+i+';render()')+chart(id,metric)+sec('采样明细',B(I('download')+' 导出 CSV','exportHistory()','link'))+card(chartData.values.slice(-5).reverse().map(([time,v])=>kv(time,v===null?'缺测':v+' '+units[metric])).join(''))}
+function exportHistory(){
+ const id=route.split('/')[1],h=hours[period],series=groups[metric].flatMap(m=>(compare?[false,true]:[false]).map(prev=>[(prev?'上期':'本期')+metrics[m]+'('+units[m]+')',trend(id,m,h,prev)]));
+ const csv=['时间,'+series.map(a=>a[0]).join(','),...timeAxis(h).map((t,i)=>[t,...series.map(a=>a[1][i])].join(','))];
+ download(data(id).code+'-'+h+'h.csv',csv.join('\r\n'),'text/csv')
+}
+function weekly(ss){
+ const labels=Array.from({length:7},(_,i)=>'12/'+pad(7+i));
+ const week=ss.map(id=>labels.map((_,i)=>{
+ const cap=data(id).cap,charge=cap*(i===6?.54:.68+.1*Math.sin(+id+i*2)),out=cap*(i===6?.42:.59+.09*Math.cos(+id+i*1.6));
+ return [charge,out,(out*.9-charge*.3)*1000]
+ }));
+ const sum=k=>labels.map((_,i)=>+week.reduce((v,s)=>v+s[i][k],0).toFixed(2));
+ const shares=week.map(s=>s.reduce((v,a)=>v+a[2],0)),total=shares.reduce((v,a)=>v+a,0);
+ let offset=0;
+ const gradient=shares.map((v,i)=>`${palette[i]} ${offset}% ${offset+=100*v/total}%`).join(',');
+ return plot('近7日总充放电量趋势','MWh',labels,[['充电',sum(0)],['放电',sum(1)]])+plot('近7日总收益趋势','元',labels,[['收益',sum(2)]])+sec('近7日各储能站收益分布')+card(`<div class="ring share" style="background:conic-gradient(${gradient})"><div><small>总收益 · 元</small><b>${Math.round(total).toLocaleString()}</b></div></div>`+ss.map((id,i)=>kv(`<i class="dot" style="background:${palette[i]}"></i> ${title(id)}`,`¥${Math.round(shares[i])} · ${(shares[i]*100/total).toFixed(1)}%`)).join(''))
+}
+
 function download(name,body,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',body],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-function exportHistory(){let {id,m,values,other}=chartData;download(data(id).code+'-'+metricNames[m]+'.csv','采样时间,'+metricNames[m]+'('+units[m]+')'+(other.length?',上期时间,上期值':'')+'\r\n'+values.map((row,i)=>row.concat(other[i]||[]).join(',')).join('\r\n'),'text/csv')}
 
 const severityNames=['全部级别','紧急','重要','一般'];
 function alarmList(root){
  const labels=['全部','待处理','处理中','已关闭'],list=events(root).filter(a=>(!alarmFilter||labels[alarmFilter]===status(a))&&(!severity||a.severity===severityNames[severity]));
  return tabs(labels,alarmFilter,i=>'alarmFilter='+i+';render()')+'<div class="between" style="margin-bottom:12px"><small>共 '+list.length+' 条告警</small><select aria-label="告警级别" style="width:auto;padding:6px" onchange="severity=+this.value;render()">'+choices(severityNames,severity)+'</select></div>'+stack(list.map(a=>G('<div class="between"><div class="row">'+pill(a.severity,a.severity==='紧急'?'red':a.severity==='重要'?'gold':'blue')+'<h3>'+a.name+'</h3></div><small>'+status(a)+'</small></div><p class="muted gap">'+full(a.id)+'</p><div class="between foot"><small>12-13 '+a.time+'</small><span>'+a.value+' '+a.unit+' '+I('next')+'</span></div>','alarm/'+a.i,'card')))
 }
-function alarmsPage(id){return bar('告警中心',id?'':orgButton(),!id)+(id?path(id):'')+card(stats(['待处理','处理中','已关闭'].map(t=>[t,events(id).filter(a=>status(a)===t).length,'条'])))+alarmList(id)}
+
+const filters={alarms:['','',''],reports:['','',''],risk:['','','']};
+let gradeFilter=0;
+function clearTrees(){Object.keys(filters).forEach(k=>filters[k]=['','','']);gradeFilter=0}
+function tree(kind,depth){
+ const selected=filters[kind];
+ let candidates=ids.filter(inOrg),html='';
+ for(let i=0;i<depth;i++){
+ if(!candidates.includes(selected[i]))selected[i]='';
+ const label=['储能站','储能系统','电池簇'][i];
+ html+=`<select aria-label="${label}" onchange="changeTree('${kind}',${i},this.value)"><option value="">全部${label}</option>${candidates.map(id=>`<option value="${id}" ${selected[i]===id?'selected':''}>${i&&!selected[i-1]?full(id):title(id)}</option>`).join('')}</select>`;
+ candidates=(selected[i]?[selected[i]]:candidates).flatMap(children)
+ }
+ if(kind==='risk')html+=`<select aria-label="安全等级" onchange="gradeFilter=+this.value;render()">${choices(['全部安全等级',...grades],gradeFilter)}</select>`;
+ return `<div class="filters">${html}</div>`
+}
+function changeTree(kind,i,id){
+ const vals=id?ancestors(id):filters[kind].slice(0,i);
+ filters[kind]=[vals[0]||'',vals[1]||'',vals[2]||''];render()
+}
+function alarmsPage(id){
+ const selectors=id?path(id):tree('alarms',3);
+ const root=id||filters.alarms.filter(Boolean).at(-1);
+ return bar('告警中心',id?'':orgButton(),!id)+selectors+card(stats(['待处理','处理中','已关闭'].map(t=>[t,events(root).filter(a=>status(a)===t).length,'条'])))+alarmList(root)
+}
+const analysisTime='2026-12-13 00:24:35';
+const riskTime=id=>risk(id)?`2026-12-${pad(10+parts(id)[0]%3)} 03:48:15`:'—';
+function risks(){
+ const selectors=tree('risk',2),[s,y]=filters.risk;
+ const list=all.filter(id=>level(id)===2&&within(id,y||s)&&(!gradeFilter||risk(id)===gradeFilter-1)).sort((a,b)=>risk(b)-risk(a));
+ return bar('风险预警',orgButton())+selectors+sec('电池簇风险评估',`<small>${list.length} 个电池簇</small>`)+stack(list.map(id=>G(`<div class="between"><h3>${data(id).code}</h3>${badge(id)}</div><small>${full(id)}</small>${kv('分析时间',analysisTime)}${kv('风险时间',riskTime(id))}<em>查看分析报告 ${I('next')}</em>`,'report/'+id+'/0/0','card')))
+}
+function reportRows(list){
+ return stack(list.flatMap(id=>level(id)===2?[link('report',title(id)+' · 安全分析报告',full(id)+' · '+data(id).code,'report/'+id+'/0/0',badge(id))]:
+ cycles.map((t,i)=>link('report',title(id)+'运行'+t,full(id)+' · 2026-'+dates[i][0],'report/'+id+'/'+i+'/0'))))
+}
+function reports(){
+ const selectors=tree('reports',reportLevel===2||reportLevel===3?2:1);
+ const [s,y]=filters.reports,root=reportLevel>=2?y||s:s;
+ const list=all.filter(id=>within(id,root)&&(reportLevel===3?state.favorites.includes(id):level(id)===reportLevel));
+ return bar('分析报告',orgButton(),true)+tabs(['储能站','储能系统','电池簇','已收藏'],reportLevel,i=>`reportLevel=${i};render()`)+selectors+reportRows(list)
+}
+function avatar(){
+ return `<label class="avatar63">${state.avatar?`<img alt="头像" src="${escapeText(state.avatar)}">`:I('user')}<input type="file" accept="image/*" aria-label="上传头像" hidden onchange="uploadAvatar(this.files[0])"><small>上传头像</small></label>`
+}
+async function uploadAvatar(file){
+ if(!file)return;
+ try{
+ const bitmap=await createImageBitmap(file),canvas=document.createElement('canvas'),size=Math.min(bitmap.width,bitmap.height);
+ canvas.width=canvas.height=192;
+ canvas.getContext('2d').drawImage(bitmap,(bitmap.width-size)/2,(bitmap.height-size)/2,size,size,0,0,192,192);
+ bitmap.close();state.avatar=canvas.toDataURL('image/jpeg',.86);update();toast('头像已保存在本机')
+ }catch{toast('图片读取失败，请选择其他图片')}
+}
+
 function triggerTrace(a){
  const before=[.43,.39,.54,.46,.51,.63,.56,.49,.61,.66,.59,.74,.79,.72,.85,.81,.94,1.08,1.02,1.15,1.27];
  const ratio=+a.value/+a.limit;
@@ -155,13 +300,7 @@ function handle(i,transfer=false){
  $('work').onsubmit=e=>{e.preventDefault();let note=$('note').value.trim();if(!note)return toast('请填写记录');let next=closing?'已关闭':'处理中';state.events[i]=[...logs(a),[next,$('owner').value,note,new Date().toTimeString().slice(0,5)]];update();toast('已保存处理记录')}
 }
 const cycles=['日报','周报','月报'],dates=[['12-13','12-12','12-11'],['12-07 至 12-13','11-30 至 12-06','11-23 至 11-29'],['12 月至今','11 月','10 月']];
-function reportRows(list){
- return tabs(cycles,reportType,i=>'reportType='+i+';render()')+stack(dates[reportType].flatMap((d,n)=>list.map(id=>link('report',title(id)+' · '+cycles[reportType],(level(id)?data(id).code+' · ':'')+'2026-'+d,'report/'+id+'/'+reportType+'/'+n))))
-}
-function reports(){
- const ss=ids.filter(inOrg);if(!ss.includes(reportStation))reportStation='';
- return bar('分析报告',orgButton(),true)+tabs(['储能站','储能系统','电池簇','已收藏'],reportLevel,i=>'reportLevel='+i+';render()')+'<select aria-label="选择站点" onchange="reportStation=this.value;render()"><option value="">全部站点</option>'+ss.map(id=>'<option value="'+id+'" '+(reportStation===id?'selected':'')+'>'+title(id)+'</option>').join('')+'</select>'+reportRows(all.filter(id=>inOrg(id)&&within(id,reportStation)&&(reportLevel===3?state.favorites.includes(id):level(id)===reportLevel)))
-}
+
 function reportGraph(charge,out,t,n){
  const labels=[+n?['00','04','08','12','16','20']:['00','02','04','06','08','10'],['一','二','三','四','五','六','日'],+n?['上旬','中旬','下旬']:['上旬','中旬至今']][t];
  const weights=labels.map((_,i)=>[.4+.36*Math.cos(i*1.8),.46-.33*Math.cos(i*1.8)]);
@@ -170,28 +309,71 @@ function reportGraph(charge,out,t,n){
  return '<h3 class="gap">分时电量</h3><div class="legend"><span><i style="background:#51e4d3"></i>充电</span><span><i style="background:#78b1ff"></i>放电 · MWh</span></div><svg viewBox="0 0 300 130" style="width:100%;height:auto">'+values.map((pair,i)=>pair.map((v,j)=>{let h=80*v/max,x=step*(i+.5)+(j?2:-14);return '<rect rx="3" x="'+x+'" y="'+(105-h)+'" width="12" height="'+h+'" fill="'+(j?'#78b1ff':'#51e4d3')+'"><title>'+v.toFixed(2)+' MWh</title></rect>'}).join('')+'<text x="'+step*(i+.5)+'" y="122" text-anchor="middle" fill="#879cb5" font-size="10">'+labels[i]+'</text>').join('')+'</svg>'
 }
 function report(id,t,n){
+ if(level(id)===2)return analysisReport(id);
  let d=data(id),count=[1,7,[13,30,31][n]][t],charge=d.cap*(.54+.03*n)*count,out=d.cap*(.42+.02*n)*count,aa=+n?[]:events(id),name=title(id)+'运行'+cycles[t],date='2026-'+dates[t][n];
  let html='<h2>'+name+'</h2><p>'+full(id)+'</p><p>'+date+' · 模拟数据</p>'+kv('充电量',charge.toFixed(2)+' MWh')+kv('放电量',out.toFixed(2)+' MWh')+kv('模拟收益',Math.round((out*.9-charge*.3)*1000).toLocaleString('zh-CN')+' 元')+kv('告警事件',aa.length+' 条')+kv('额定容量',d.cap.toFixed(2)+' MWh')+reportGraph(charge,out,t,n)+'<h3 class="gap">运行分析</h3><p class="text">本期累计放电相当于额定容量的 '+(out/d.cap).toFixed(2)+' 倍。'+(aa.length?'共记录 '+aa.length+' 条告警，当前未结 '+aa.filter(active).length+' 条。':'本期无告警记录。')+(d.offline&&!+n?'通信中断，数据统计至最后有效采样。':'')+'</p>'+aa.map(a=>kv(a.name,status(a))).join('')+'<small>收益按放电 0.90 元/kWh、充电 0.30 元/kWh 估算。</small>';
  return bar('报告详情',icon('download','exportReport()','下载报告'))+'<div class="card" id="document">'+html+'</div>'+stack(aa.map(a=>link('alarm',a.name,full(a.id),'alarm/'+a.i)))+'<div class="grid gap noprint">'+B('下载 HTML','exportReport()')+B('打印 / PDF','window.print()','btn primary')+'</div>'+G('查看对应设备','asset/'+id,'btn full noprint')
 }
-function exportReport(){download($('document').querySelector('h2').textContent+'.html','<!doctype html><meta charset="utf-8"><style>body{max-width:680px;margin:40px auto;padding:20px;font:16px/1.8 sans-serif;color:#15304a}.kv{display:flex;justify-content:space-between;border-bottom:1px solid #ccc;padding:8px}</style>'+$('document').innerHTML,'text/html')}
+
+function assessment(name,score,items){
+ return sec(name)+card(`<div class="ring share" style="--p:${score}%"><div><strong>${score}</strong><small>${score>=95?'优':score>=90?'良':'中'}</small></div></div>`+items.map(([label,v])=>{
+ const progress=({'差':20,'危重':20,'严重':50,'一般':70,'良':88})[v]||parseFloat(v)||100;
+ return `<div class="rating"><span>${label}</span><meter min="0" max="100" value="${progress}"></meter><b class="${progress<40?'red':progress<80?'gold':'on'}">${v}</b></div>`
+ }).join(''))
+}
+function analysisReport(id){
+ const d=data(id),rank=risk(id),high=rank===3,issue=rank?['','轻微偏差','一致性偏差','放电电压一致性差'][rank]:'未见异常';
+ const info=[
+ ['储能信息',['储能站',title(String(d.s))],['储能系统',title(ancestors(id)[1])],['电池簇号',d.code],['传感器类型','气体、压力']],
+ ['电池参数',['电芯额定电压',material(id)==='三元锂'?'3.7 V':'3.2 V'],['电芯额定容量','280 Ah'],['电芯数','192'],['电池材料类型',material(id)]],
+ ['时间信息',['风险时间',riskTime(id)],['报告时间',analysisTime],['首次接入时间',datesOnline[d.s]+' 18:22:23'],['有效数据截止时间','2026-12-13 00:00:00']],
+ ['其他信息',['数据采样频率','每 5 秒'],['累计分析次数','130'],['当前 BMS 告警',pending(id).length],['算法告警数',rank?1:0]]];
+ const summary=`<div class="hero"><small>深圳锂安技术有限公司 · 模拟报告</small><h2>储能电池分析结果报告</h2><p>${full(id)}</p><small>报告编号　2131781120360${id.replaceAll('-','')}<br>报告时间　${analysisTime}</small></div>
+ <div class="card gap"><div class="gauge"><div style="transform:rotate(${rank*45-67.5}deg)"></div></div><h2 style="text-align:center;color:${gradeColors[rank]}">${grades[rank]}</h2><div class="between">${grades.map((g,i)=>`<small style="color:${gradeColors[i]}">● ${g}</small>`).join('')}</div>${kv('处置建议',['保持常规监测','持续观察趋势','安排专项复核','建议尽快维修'][rank])}${kv('问题电芯',rank?'#138':'—')}</div>`;
+ const health=assessment('二、电池系统健康度评价',96-rank*2,[['电池健康状态 (SOH)',+d.soh.toFixed(1)+'%'],['单体容量一致性','优'],['单体内阻一致性','优'],['SOC 一致性','优'],['电压一致性',['优','良','一般','差'][rank]],['电池容量衰退速度','优'],['最大可用容量异常缩水',high?'严重':'无']]);
+ const safety=assessment('三、电池系统安全性评价',97-rank*4,['电池单体短路故障','电池析锂异常','电池老化异常','电池一致性异常','绝缘异常','电池温度异常','单体电压异常变化','采样异常'].map((v,i)=>[v,i===3?['无','良','一般','危重'][rank]:i<3?'无':'正常']));
+ const seq=(n,fn)=>Array.from({length:n},(_,i)=>+fn(i).toFixed(3)),axis=seq(1000,i=>i+1);
+ const current=i=>i>=45&&i<95?-2.5:i>=380&&i<430?3:0;
+ const soc=i=>Math.min(90,76+Math.min(50,Math.max(0,i-45))*.28-Math.min(50,Math.max(0,i-380))*.25);
+ const voltage=i=>volts(id)/192-current(i)*.012+.002*Math.sin(i/80);
+ const temp=i=>21+Math.floor(i/225)+Math.sin(i/140);
+ const historyCharts=sec('四、电池历史数据分析')+'<small>近 1,000 个采样点 · 横轴为采样序号</small>'+
+ plot('电流趋势','A',axis,[['电流',seq(1000,current)]])+plot('剩余电量趋势','%',axis,[['SOC',seq(1000,soc)]])+
+ plot('单体电压趋势','V',axis,[['平均值',seq(1000,voltage)],['#138',seq(1000,i=>voltage(i)+rank*.003*current(i))]])+
+ plot('电池温度趋势','°C',axis,[['最低',seq(1000,temp)],['最高',seq(1000,i=>temp(i)+2+rank*.7+Math.sin(i/37))]]);
+ const consistency=['SOC','容量','内阻'].map((label,j)=>{
+ const base=[d.soc,280,0.65][j],unit=['%','Ah','mΩ'][j];
+ return plot('最新状态 · '+label+' 一致性',unit,seq(192,i=>i+1),[['电芯',seq(192,i=>base*(1+.003*Math.sin(i*2.4+j)+(i===137?rank*.005:0)))]])+
+ plot(label+' 一致性参数演变',unit,seq(130,i=>i+1),[['极差',seq(130,i=>base*(.005+.001*Math.cos(i/6)+rank*.005*i/130))]])
+ }).join('');
+ const ocv=['充电','放电'].map((label,j)=>plot(label+'电压一致性分析','mV',seq(100,i=>i+1),[['#138 与平均值之差',seq(100,i=>(j?-1:1)*(rank*(1+j*2)*i/30+Math.sin(i/9)))]])).join('');
+ const detail=sec('六、告警详情')+card(rank?kv('序号',1)+kv('电芯编号','#138')+kv('告警时间',riskTime(id))+kv('告警次数',1)+kv('告警详情',issue):'暂无算法告警');
+ return bar('电池簇分析报告',icon('download','exportReport()','下载报告'))+`<article id="document">${summary}${sec('一、基本信息')}${stack(info.map(([t,...fields])=>card('<h3>'+t+'</h3>'+fields.map(pair=>kv(...pair)).join(''))))}${health}${safety}${historyCharts}${sec('五、电池安全特征参数分析图表')}<h3>5.1　容量、内阻与 SOC 一致性</h3>${consistency}<h3 class="gap">5.2　充放电过程单体与平均电池 OCV 差值</h3>${ocv}${detail}</article>`+
+ `<div class="grid gap noprint">${B('下载 HTML','exportReport()')}${B('打印 / PDF','window.print()','btn primary')}</div>`+G('查看电池簇','asset/'+id,'btn full noprint')
+}
+function exportReport(){
+ const doc=$('document').cloneNode(true);
+ doc.querySelectorAll('svg').forEach(el=>{el.removeAttribute('onclick');el.removeAttribute('onpointermove')});
+ download(doc.querySelector('h2').textContent+'-'+route.split('/')[1]+'.html','<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+document.querySelector('style').outerHTML+'<main class="page">'+doc.outerHTML+'</main>','text/html')
+}
+
 function statistics(){
  let ss=ids.filter(inOrg),cap=ss.reduce((a,id)=>a+data(id).cap,0);
- return bar('运营统计',orgButton())+card(stats([['充电 MWh',+(cap*.54).toFixed(2)],['放电 MWh',+(cap*.42).toFixed(2)],['收益 / 元',Math.round(cap*216)]]))+sec('今日收益排行','<small>模拟结算</small>')+stack(ss.sort((a,b)=>data(b).cap-data(a).cap).map(id=>link('chart',title(id),'放电 '+(data(id).cap*.42).toFixed(2)+' MWh','asset/'+id,'¥ '+Math.round(data(id).cap*216))))+sec('告警与风险')+card(severityNames.slice(1).map(s=>kv(s+'未结告警',pending().filter(a=>a.severity===s).length+' 条')).join(''))+G('查看风险预警','risk','btn full')
+ return bar('运营统计',orgButton())+card(stats([['充电 MWh',+(cap*.54).toFixed(2)],['放电 MWh',+(cap*.42).toFixed(2)],['收益 / 元',Math.round(cap*216)]]))+weekly(ss)+sec('今日收益排行','<small>模拟结算</small>')+stack(ss.sort((a,b)=>data(b).cap-data(a).cap).map(id=>link('chart',title(id),'放电 '+(data(id).cap*.42).toFixed(2)+' MWh','asset/'+id,'¥ '+Math.round(data(id).cap*216))))+sec('告警与风险')+card(severityNames.slice(1).map(s=>kv(s+'未结告警',pending().filter(a=>a.severity===s).length+' 条')).join(''))+G('查看风险预警','risk','btn full')
 }
 function messages(){return [...events().map(a=>({k:'a'+a.i,type:0,name:a.name,desc:full(a.id)+' · '+a.time,url:'alarm/'+a.i})),...ids.filter(inOrg).map(id=>({k:'r'+id,type:1,name:'运行日报已生成',desc:title(id)+' · 09:50',url:'report/'+id+'/0/0'})),{k:'sys',type:2,name:'版本说明',desc:'6.3 · 支持趋势对比与数据导出',url:'version'}].filter(m=>state.prefs[m.type])}
 const unread=()=>messages().filter(m=>!state.read.includes(m.k));
 function inbox(){return bar('消息中心',B('全部已读','state.read=[...new Set([...state.read,...messages().map(m=>m.k)])];update()','link'))+tabs(['全部','未读','告警','报告','系统'],mode,i=>'mode='+i+';render()')+stack(messages().filter(m=>!mode||(mode===1?!state.read.includes(m.k):m.type===mode-2)).map(m=>line(['alarm','report','bell'][m.type],m.name,m.desc,"readMessage('"+m.k+"','"+m.url+"')",state.read.includes(m.k)?I('next'):pill('未读'))))}
 function readMessage(k,url){if(!state.read.includes(k))state.read.push(k);save();go(url)}
-function profile(){return bar('我的',icon('bell',"go('messages')",'消息中心'),true)+card('<div class="row"><span class="symbol">'+I('user')+'</span><div class="grow"><h2>'+escapeText(state.name)+'</h2><small>运维工程师 · 3 个组织</small></div>'+B('编辑','editName()','link')+'</div>')+sec('运维工作台')+stack([link('star','我的收藏',state.favorites.length+' 个设备','favorites'),link('pulse','风险预警','紧急与重要未结告警','risk'),link('chart','运营统计','电量、收益与风险','stats'),link('book','知识库','指标释义与操作指南','help')])+sec('账号与设置')+stack([link('bell','消息设置','告警、报告和系统通知','prefs'),link('lock','修改密码','演示账号 demo','password'),link('grid','检查更新','锂安云 6.3 · 离线演示','version'),line('refresh','重置演示数据','恢复初始告警、收藏、置顶和偏好','resetDemo()')])+B('退出登录','logout()','btn full red')}
+function profile(){return bar('我的',icon('bell',"go('messages')",'消息中心'),true)+card('<div class="row">'+avatar()+'<div class="grow"><h2>'+escapeText(state.name)+'</h2><small>运维工程师 · 3 个组织</small></div>'+B('编辑','editName()','link')+'</div>')+sec('运维工作台')+stack([link('star','我的收藏',state.favorites.length+' 个设备','favorites'),link('pulse','风险预警','按站点、系统与安全等级查询','risk'),link('chart','运营统计','电量、收益与风险','stats'),link('book','知识库','指标释义与操作指南','help')])+sec('账号与设置')+stack([link('bell','消息设置','告警、报告和系统通知','prefs'),link('lock','修改密码','演示账号 demo','password'),link('grid','检查更新','锂安云 6.3 · 离线演示','version')])+B('退出登录','logout()','btn full red')}
 function editName(){popup('编辑昵称','<input id="nick" maxlength="12" value="'+escapeText(state.name)+'">'+B('保存','if($("nick").value.trim()){state.name=$("nick").value.trim();update()}'.replaceAll('"',"'"),'btn primary full'))}
-function resetDemo(){popup('恢复初始演示数据','<p>将清除本版的本地处理记录、偏好和收藏，并恢复演示密码。</p>'+B('确认重置',"state=defaults();sessionStorage.removeItem('pass63');stationFilter=0;update();toast('已恢复初始数据')",'btn full red'))}
+
 function settings(p){
  if(p==='prefs')return bar('消息设置')+stack(['告警消息','分析报告','系统通知'].map((s,i)=>line('bell',s,'控制本地消息中心显示','state.prefs['+i+']=!state.prefs['+i+'];update()',pill(state.prefs[i]?'已开启':'已关闭',state.prefs[i]?'':'gold'))));
  if(p==='version')return bar('版本信息')+card('<h2>锂安云 6.3</h2><p class="text gap">离线原型 · 模拟数据日期 2026-12-13</p>'+B('检查更新',"toast('已是当前演示环境最新版本')",'btn primary full'));
  if(p==='favorites')return bar('我的收藏')+stack(state.favorites.map(assetCard));
- if(p==='risk')return bar('风险预警',orgButton())+'<p class="muted">按紧急、重要级别展示未结事件</p><div class="gap">'+stack(pending().filter(a=>a.severity!=='一般').sort((a,b)=>severityNames.indexOf(a.severity)-severityNames.indexOf(b.severity)).map(a=>link('alarm',a.name,full(a.id),'alarm/'+a.i,pill(a.severity,'gold'))))+'</div>';
- return bar('运维知识库')+stack([['SOC 和 SOH','SOC 表示荷电状态，SOH 表示健康状态。离线设备显示缺测标记。'],['如何定位温度异常','从告警详情进入电池簇，点击定位最高温，查看对应模组和测点。'],['如何跟进告警','接单后可转交负责人、追加记录或办结。已关闭的告警可以重新打开。'],['如何比较并导出曲线','进入电池簇的历史数据，选择指标和时段，打开对比上期，再导出 CSV。'],['演示数据说明','站点和设备数据为模拟快照。历史曲线为演示采样，告警记录的关闭状态与设备测量值分别显示。']].map(([t,d])=>'<details class="card"><summary>'+t+'</summary><p class="text gap">'+d+'</p></details>'))
+ if(p==='risk')return risks();
+ return bar('运维知识库')+stack([['SOC 和 SOH','SOC 表示荷电状态，SOH 表示健康状态。离线设备显示缺测标记。'],['如何定位温度异常','从告警详情进入电池簇，点击温度分布中的最高值，查看对应测点。'],['如何跟进告警','接单后可转交负责人、追加记录或办结。已关闭的告警可以重新打开。'],['如何比较并导出曲线','进入电池簇的历史数据，选择指标和时段，打开对比上期，再导出 CSV。'],['演示数据说明','站点和设备数据为模拟快照。历史曲线为演示采样，告警记录的关闭状态与设备测量值分别显示。']].map(([t,d])=>'<details class="card"><summary>'+t+'</summary><p class="text gap">'+d+'</p></details>'))
 }
 
 const lockKey='locked63'+location.search;function logout(){sessionStorage.setItem(lockKey,'1');locked=true;historyStack=[];route='login';sms='';render();scrollTo(0,0)}
@@ -206,14 +388,14 @@ function unlock(){sessionStorage.removeItem(lockKey);locked=false;sms='';history
 function authenticate(e,p){e.preventDefault();if($('code')&&(!sms||sms!==$('phone').value||$('code').value!=='246810'))return toast('请核对手机号与验证码');if(($('old')&&$('old').value!==pass())||($('account')&&$('account').value!=='demo'))return toast('账号或密码错误');if($('newPass')){let v=$('newPass').value;if(v.length<8||v!==$('confirm').value)return toast('密码至少 8 位且两次输入一致');sessionStorage.setItem('pass63',v);sms='';back();toast('演示密码已修改');return}unlock()}
 const navs=[['home','电站','home'],['alarms','告警','alarm'],['reports','报告','report'],['me','我的','user']];
 function render(){
- dismiss();let [p,id,t,n]=route.split('/');let group=({asset:'home',alarm:'alarms',report:'reports'})[p]||p;
- let pages={home,asset:()=>asset(id),alarms:()=>alarmsPage(id),alarm:()=>alarm(id),reports,report:()=>report(id,t,n),stats:statistics,me:profile,messages:inbox,login:()=>auth(p),password:()=>auth(p),reset:()=>auth(p)};
+ dismiss();plots=[];let [p,id,t,n]=route.split('/');let group=({asset:'home',alarm:'alarms',report:'reports'})[p]||p;
+ let pages={home,info:()=>stationInfo(id),six:()=>bar('近6小时趋势')+path(id)+curves(id,[0,2,3,1],6),library:()=>bar('分析报告')+path(id)+reportRows([id]),asset:()=>asset(id),alarms:()=>alarmsPage(id),alarm:()=>alarm(id),reports,report:()=>report(id,t,n),stats:statistics,me:profile,messages:inbox,login:()=>auth(p),password:()=>auth(p),reset:()=>auth(p)};
  let content=(pages[p]||(()=>settings(p)))();
  $('app').innerHTML='<main class="page">'+content+'</main>'+(['login','reset'].includes(p)?'':'<nav class="nav">'+navs.map(([url,name,k])=>G(I(k)+name+(url==='alarms'&&pending().length?'<span class="badge">'+pending().length+'</span>':''),url,group===url?'on':'')).join('')+'</nav>');
- if($('reading'))inspectPoint();
+ 
 }
 const scenes=[['站点总览','home'],['储能站详情','asset/0'],['储能系统','asset/0-0'],['电池簇监测','asset/0-0-0'],['告警中心','alarms'],['告警处理','alarm/0'],['报告中心','reports'],['运行日报','report/0/0/0'],['运营统计','stats'],['风险预警','risk'],['消息中心','messages'],['个人中心','me'],['账号登录','login']];
-const desktop=window===parent&&innerWidth>=760&&!location.hash;
+const desktop=window===parent&&innerWidth>=760&&!location.hash&&!matchMedia('(pointer:coarse) and (max-width: 1024px)').matches;
 function stage(){
  $('app').innerHTML='<main class="desktop"><header class="between"><div class="row">'+logo+'<h1>锂安云</h1><small>储能安全监测　/　6.3 交互原型</small></div><div class="row">'+B('切换单屏','toggleStage(this)')+B('回到初始页面','stage()','btn primary')+'</div></header><div class="stage" id="stage">'+[0,3,5].map((n,i)=>'<div class="device"><div class="between"><select aria-label="演示入口" onchange="setFrame('+i+',this.value)">'+choices(scenes.map(x=>x[0]),n)+'</select>'+icon('refresh','resetFrame('+i+')','重开当前入口')+'</div><iframe title="手机原型 '+(i+1)+'" id="frame'+i+'" src="?screen='+i+'#'+scenes[n][1]+'"></iframe></div>').join('')+'</div><div class="between"><small>每屏均可独立操作，选择上方入口可快速跳页</small><small>本地模拟数据 · 2026.12.13</small></div></main>'
 }
@@ -222,7 +404,7 @@ function resetFrame(i){setFrame(i,$('frame'+i).parentElement.querySelector('sele
 function toggleStage(el){el.textContent=$('stage').classList.toggle('solo')?'切换多屏':'切换单屏'}
 window.addEventListener('message',e=>{
  if(desktop){let frames=Array.from(document.querySelectorAll('iframe'));if(!frames.some(f=>f.contentWindow===e.source)||e.data?.kind!=='lian63')return;state=e.data.data;save();frames.filter(f=>f.contentWindow!==e.source).forEach(f=>f.contentWindow.postMessage(e.data,'*'))}
- else if(e.source===parent&&parent!==window){if(e.data?.kind==='navigate63'){historyStack=[];route='';go(e.data.route);historyStack=[]}else if(e.data?.kind==='lian63'){state=e.data.data;if(!$('overlay').innerHTML&&!document.querySelector('form'))render()}}
+ else if(e.source===parent&&parent!==window&&(location.protocol==='file:'||e.origin===location.origin)){if(e.data?.kind==='navigate63'){historyStack=[];route='';go(e.data.route);historyStack=[]}else if(e.data?.kind==='lian63'){state=e.data.data;if(!$('overlay').innerHTML&&!document.querySelector('form'))render()}}
 });
 window.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('overlay').innerHTML)dismiss();else if(!desktop&&historyStack.length)back()}});
 if(desktop)stage();else{if(sessionStorage.getItem(lockKey))route='login';render()}
