@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>锂安云 · 移动端管理中心</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fc;color:#203451;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;--blue:#2069ec;--line:#e2e9f3;--muted:#71849e;font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;padding:0;border:0;white-space:nowrap}button:hover{color:var(--blue)}button:focus-visible{outline:2px solid #4b95ff;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:.4px;color:#122c52}h2{font-size:17px}h3{font-size:14px}small,.muted{font-size:12px;color:var(--muted)}b,strong{font-weight:600}svg{width:18px;height:18px;flex:none;vertical-align:middle}.row,.between,.btn,header,.nav,.tabs,.item,.field,.links,.tag,.tool,.title,.identity{display:flex;align-items:center;gap:10px}.between,header,.title{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.stack{display:grid;gap:14px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.gap{margin-top:16px}.wide{grid-column:1/-1}
+header{height:62px;position:sticky;top:0;background:linear-gradient(105deg,#102846,#102e58 57%,#102746);color:white;z-index:5;padding:0 26px 0 22px;box-shadow:0 2px 7px #0a284319}
+.brand{font-size:21px;font-weight:700;letter-spacing:1px}.brand svg{width:34px;height:36px}.platform{border-left:1px solid #ffffff35;padding-left:20px;margin-left:9px;font-size:15px;color:#edf5ff}.topright{gap:20px}.topright button{color:#e1edff}.topright button:hover{color:white}.topright .avatar{background:#d3e6ff;color:#1a519b}.env{border:1px solid #ffffff35;border-radius:5px;padding:3px 10px;font-size:12px;color:#d2e6ff}
+aside{position:fixed;inset:62px auto 0 0;width:208px;background:linear-gradient(180deg,#fff 60%,#f1f7ff);border-right:1px solid #dbe5f2;display:flex;flex-direction:column;padding:21px 12px 0;overflow:auto;z-index:4}.asidehead{font-size:16px;font-weight:650;padding:0 8px 18px;border-bottom:1px solid var(--line);color:#132e57}.phone{width:31px;height:31px;display:grid;place-items:center;color:white;border-radius:9px;background:linear-gradient(140deg,#53a9ff,#155bf0);box-shadow:0 4px 9px #347cff30}.nav{height:43px;padding:0 15px;gap:12px;color:#405672;border-radius:7px;width:100%;margin:3px 0;position:relative}.nav:hover{background:#f3f7ff}.nav.active{color:#1460df;background:#e9f2ff;font-weight:600}.nav.active:before{content:'';position:absolute;left:0;height:20px;width:3px;border-radius:3px;background:#2878ff}.group{font-size:12px;color:#8b9bb1;margin:22px 14px 7px}.scene{margin:auto -12px 0;pointer-events:none}.scene svg{width:100%;height:auto}.sidefoot{font-size:11px;color:#7890ae;text-align:center;padding:10px 0 16px}
+main{margin-left:208px;padding:19px 26px 40px;max-width:1920px}.crumb{font-size:13px;color:#7a8ca8;gap:8px}.crumb svg{width:14px}.crumb span{color:#49617f}.title{margin:15px 0 18px}.btn{background:white;color:#314e73;border:1px solid #ccd9eb;padding:0 14px;border-radius:6px;font-size:13px;height:35px;justify-content:center;gap:6px}.btn svg{width:16px;height:16px}.btn:hover{border-color:#76afff;background:#f4f9ff}.primary,.primary:hover{color:white;border-color:var(--blue);background:var(--blue);box-shadow:0 3px 7px #2469e924}.primary:hover{background:#155ad9}.title .btn{height:38px;font-size:14px;padding:0 17px}.danger,.danger:hover{color:white;background:#d93647;border-color:#d93647}.link{color:#1565e8;font-size:13px}.link:hover{text-decoration:underline}.red{color:#d7434c!important}.green{color:#088861!important}.orange{color:#be680b!important}.links{gap:13px}.card{border:1px solid #dfe8f5;background:white;border-radius:11px;box-shadow:0 3px 10px #254a7705;min-width:0}.pad{padding:19px 21px}.summaries{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:16px;margin-bottom:18px}.summary{position:relative;isolation:isolate;overflow:hidden;padding:19px 21px;min-height:166px}.summary .name{font-weight:600;color:#263d5c}.summary .version{font-size:30px;font-weight:650;letter-spacing:-.8px;color:#142b4e;margin:9px 0 4px;line-height:1.25}.summary .version button{font:inherit;letter-spacing:inherit}.summary .version span{font-size:13px;color:#8598b0;letter-spacing:0;margin-left:8px;font-weight:400}.summary .foot{margin-top:16px;font-size:12px;color:#647b99}.summary .foot b{font-size:15px;color:#263e5e}.summary.android{background:linear-gradient(115deg,#fff 32%,#e9fbf7);border-color:#cfece7}.summary.ios{background:linear-gradient(115deg,#fff 32%,#eaf2ff);border-color:#d6e5fa}.osart{position:absolute;right:-5px;bottom:14px;width:40%;height:auto;z-index:-1}.oslogo{width:21px;height:21px}.tag{display:inline-flex;border:1px solid #cddffa;color:#2567ce;background:#eef5ff;font-size:12px;border-radius:5px;padding:2px 8px;line-height:18px;white-space:nowrap;gap:4px;font-weight:400}.ok{background:#ecfbf5;border-color:#beecdc;color:#008665}.warn{background:#fff7eb;border-color:#f9deaf;color:#b86406}.gray{background:#f4f6fa;border-color:#e1e6ef;color:#6f7f98}.bad{color:#cb3947;background:#fff0f0;border-color:#ffd0d4}.donut{border-radius:50%;width:100px;height:100px;display:grid;place-items:center;flex:none}.donut>div{width:77%;height:77%;border-radius:50%;display:grid;place-content:center;text-align:center;background:white}.donut b{font-size:21px}.legend{flex:1;font-size:12px;display:grid;gap:9px;min-width:0}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}.legend b{font-size:13px}.legend .between{gap:6px}.donutrow{margin-top:12px;gap:8%}
+.tabs{gap:26px;overflow:auto;border-bottom:1px solid var(--line);padding:0 20px}.tabs button{color:#5c6f8d;padding:15px 0 13px;border-bottom:3px solid transparent}.tabs button.current{color:var(--blue);border-color:var(--blue);font-weight:600}.tabs span{font-size:12px;margin-left:6px;background:#f1f4f9;color:#627690;border-radius:5px;padding:1px 6px}.tabs .current span{background:#e6f0ff;color:var(--blue)}.tool{padding:17px 20px;align-items:end;flex-wrap:wrap;gap:12px}.field{flex-direction:column;align-items:stretch;gap:6px;font-size:13px;min-width:0}.tool .field{min-width:134px;width:15%}.tool .field:first-child{min-width:195px;width:22%}input,select,textarea{background:white;border:1px solid #cbd8e9;height:35px;padding:6px 11px;border-radius:6px;outline:none;min-width:0;font-size:13px;width:100%}input::placeholder,textarea::placeholder{color:#98a8bf}select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2367809f' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 7px center/16px}textarea{height:84px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:#4588ef;box-shadow:0 0 0 3px #2771ff12}input[type=checkbox],input[type=radio]{width:16px;height:16px;margin:0;accent-color:var(--blue);flex:none;cursor:pointer}input:disabled,select:disabled{background-color:#f1f5fb;color:#6b7f9b}.check{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:13px}th,td{padding:13px 16px;border-bottom:1px solid #e7edf6}th{background:#f1f6fd;color:#405978;font-weight:600;padding-block:11px;position:relative}th:not(:last-child):after{content:'';position:absolute;right:0;top:32%;height:36%;width:1px;background:#d6e2f2}td{height:59px}td:first-child,th:first-child{padding-left:21px}td:last-child,th:last-child{padding-right:20px;position:sticky;right:0;background:white;box-shadow:-5px 0 9px -8px #7893b2}th:last-child{background:#f1f6fd}tbody tr:hover td{background:#f7faff}td small{display:block;margin-top:2px}.progress{display:flex;align-items:center;gap:9px;font-size:12px}.track{display:block;background:#e8eff9;width:72px;height:6px;border-radius:6px;overflow:hidden}.track i{height:100%;display:block;border-radius:6px;background:#377ef6}.pager{padding:15px 20px;font-size:13px;color:#617794}.pager button{width:30px;height:30px;border-radius:5px;border:1px solid #dce5f2}.pager .current{background:#226ef1;color:#fff;border-color:#226ef1}.pager button:disabled{opacity:.4}.pager select{width:98px;height:31px}.avatar{display:inline-grid;place-items:center;width:33px;height:33px;border-radius:50%;background:#e8f1ff;color:#2762be;flex:none;font-weight:600}.empty{padding:48px 12px;text-align:center;color:var(--muted)}.summary .spark{width:110px;height:46px;position:absolute;bottom:20px;right:20px}.summary.simple{min-height:132px}
+dialog{color:inherit;border:0;border-radius:13px;padding:0;width:min(600px,94vw);max-height:91dvh;box-shadow:0 20px 90px #112f5940;overflow:hidden}dialog::backdrop{background:#12294766;backdrop-filter:blur(2px)}dialog form{display:flex;flex-direction:column;max-height:90dvh}dialog .body{padding:22px 24px;overflow:auto}dialog .head,dialog footer{padding:17px 23px;border-bottom:1px solid var(--line)}dialog .head svg{color:var(--blue);width:22px;height:22px}.close{width:26px;height:26px;border:1px solid #d6e0ec;border-radius:5px;display:grid;place-items:center;position:relative}.close:after{content:'';position:absolute;inset:-9px}.head .close svg{width:16px;height:16px;color:#5a718d}dialog footer{border:0;border-top:1px solid var(--line);justify-content:end;background:#fafcff}.hint{font-size:13px;color:#376098;background:#eef6ff;padding:12px 14px;border-radius:7px;line-height:1.75;overflow-wrap:anywhere}.warnbox{background:#fff6e8;color:#985316}.error{color:#cc3d45;margin-right:auto;font-size:13px}.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;font-size:13px;border-bottom:1px solid var(--line)}.kv span{color:var(--muted);white-space:nowrap}.kv div{text-align:right;overflow-wrap:anywhere;white-space:pre-line}.box{border:1px solid #dce5f1;padding:14px;border-radius:8px}.box+.box{margin-top:10px}.box h3{margin-bottom:10px}.box .check{min-height:25px}.box .grid{gap:8px}.item{padding:13px;border-bottom:1px solid var(--line)}.grouphead{background:#f3f7ff;padding:10px 14px;font-size:13px;font-weight:600;color:#2c5692}.split{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}.roles{padding:10px}.role{display:block;width:100%;text-align:left;padding:13px;border-radius:7px;white-space:normal}.role.active{background:#eaf3ff;color:#1f64d5}.role small{display:block;margin-top:5px}.permission{padding:16px 20px;display:grid;grid-template-columns:140px 1fr;gap:14px;border-bottom:1px solid var(--line)}.permission .row{gap:10px 20px}.preview{border-radius:20px;padding:18px;background:#0b1729;color:white;width:min(100%,315px);margin:auto}.preview small{color:#9cb2cb}.preview .box{background:#172c48;border:1px solid #2c4360}.preview .row{gap:5px}.preview .between{flex-wrap:wrap}.preview .item{border-color:#263954}.preview em{font-style:normal;color:#55e6d1;font-size:12px}.toast{position:fixed;z-index:20;top:80px;left:50%;transform:translateX(-50%);background:#11335b;color:white;padding:11px 21px;border-radius:8px;box-shadow:0 8px 28px #112f5933;pointer-events:none}.hidden,[hidden]{display:none!important}.mobileOnly{display:none}.note{white-space:pre-wrap;overflow-wrap:anywhere}.chiplist{display:flex;flex-wrap:wrap;gap:6px}.file{height:auto;padding:12px;border-style:dashed}.caps{max-width:235px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:1250px){aside{width:182px}main{margin-left:182px;padding:18px}.summary{padding:16px}.summaries{gap:12px}.donut{width:82px;height:82px}.donutrow{gap:12px}.tool{gap:9px}td,th{padding-inline:11px}.summary .spark{width:85px}.osart{width:36%}.summary .version{font-size:27px}}
+@media(max-width:1020px){aside{display:none}aside.show{display:flex;box-shadow:15px 0 35px #223d6322;width:210px}.mobileOnly{display:block}main{margin-left:0}.platform{font-size:14px}.summary .spark{display:none}.split{grid-template-columns:185px minmax(0,1fr)}}
+@media(max-width:780px){.summaries{grid-template-columns:1fr 1fr}.summary:last-child{grid-column:1/-1}.summary{min-height:0;padding:12px}.donutrow{justify-content:center}.legend{max-width:230px}.platform,.env,.adminName,.osart{display:none}header{padding:0 14px}.tool .field,.tool .field:first-child{width:calc(50% - 5px);min-width:0}.tool,.pad{padding:13px}.tabs{padding-inline:13px;gap:17px}main{padding:12px}.split,.grid{grid-template-columns:1fr}.permission{grid-template-columns:1fr}.roles{display:flex;overflow:auto}.role{min-width:150px}.summary .version{font-size:23px}.summary .foot{margin-top:6px}.summary .name{font-size:13px}.summary .between{flex-wrap:wrap}.summary .tag{font-size:11px}.title{flex-wrap:wrap;gap:9px}.title .btn{padding:0 10px}h1{font-size:20px}.pager{flex-wrap:wrap;gap:10px}.pager .row{flex-wrap:wrap}.close{margin-left:10px}td:last-child,th:last-child{position:static}.topright{gap:12px}.row.wrap{row-gap:9px}.summary .row{gap:5px}}
+.result{display:flex;gap:28px;align-items:center}.result .preview{margin:0}.result .kv div{max-width:72%}.roles .role{overflow-wrap:anywhere}.simple .symbol{position:absolute;right:22px;top:30px;width:65px;height:65px;border-radius:18px;display:grid;place-items:center;transform:rotate(-7deg)}.simple .symbol svg{width:34px;height:34px;stroke-width:1.4}.summary.simple{min-height:120px}.simple .muted{font-size:14px;color:#49617e}.permission>.check{font-weight:600}.permissionsHead{margin-bottom:12px}.result .preview{padding:15px}.result .preview .item{font-size:12px;padding:7px}.result .preview .box{padding:8px 12px}.result .preview .box h2{display:inline;margin-left:8px}.result .preview .box small{display:inline}.role.active{box-shadow:inset 3px 0 #2874ea}@media(max-width:1120px){.simple .symbol{display:none}}@media(max-width:780px){.result{display:grid;gap:18px}.result .preview{margin:auto}.result .kv{flex-wrap:wrap}} </style></head>
+<body>
+<header><div class="row"><button class="mobileOnly" onclick="document.querySelector('aside').classList.toggle('show')" aria-label="打开菜单">☰</button><div class="brand row"><svg viewBox="0 0 40 40"><path fill="#64e8d5" d="M5 31 17 6h10L15 31z"/><path fill="#4a96ff" d="M16 34 28 9l7 15-5 10z"/><path fill="#fff" d="m23 11-11 12h7l-2 8 12-14h-8z"/></svg>锂安云</div><span class="platform">储能安全监控与智慧预警平台</span></div><div class="row topright" id="top"></div></header>
+<aside><div id="navigation"></div><div class="scene" id="scene"></div><div class="sidefoot">锂安科技 · 移动应用管理</div></aside>
+<main id="main"></main><dialog id="dialog"></dialog><div id="toast" role="status"></div>
+<script>
+'use strict';
+
+
+const $=id=>document.getElementById(id);
+const icons={
+ phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2 M11 18h2',
+ package:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5',
+ users:'M15 21v-2a6 5 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 15q4 1 4 6',
+ shield:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6',
+ key:'M14 13a6 6 0 1 0-3-3L2 19v3h5v-3h3v-3zM17 7h.1',
+ org:'M8 3h8v5H8zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',
+ log:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h4',
+ bell:'M5 16h14l-2-3V9a5 5 0 0 0-10 0v4zM10 20h4',
+ left:'m14 6-6 6 6 6',right:'m9 6 6 6-6 6',down:'m6 9 6 6 6-6',plus:'M12 4v16M4 12h16',close:'M6 6l12 12M6 18 18 6',search:'M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0m-2 5 6 6',
+ reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',export:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',check:'M4 12l5 5L20 6',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.1',
+ eye:'M2 12Q12-3 22 12 12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ home:'M3 11l9-8 9 8v10h-6v-7H9v7H3z',settings:'M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11M10 4v4M15 10v4M7 16v4',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3',send:'M2 10 22 2l-8 20-3-9zM11 13 22 2',edit:'m4 16 13-13 4 4-13 13-5 1zM14 6l4 4'
+};
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const button=(text,js,cls='link',k='')=>`<button type="button" class="${cls}" onclick="${esc(js)}">${k?icon(k):''}${text}</button>`;
+const action=(text,js,k,primary=false)=>button(text,js,'btn'+(primary?' primary':''),k);
+const tag=(v,c='')=>`<span class="tag ${c}">${esc(v)}</span>`;
+const kv=(k,v)=>`<div class="kv"><span>${k}</span><div>${v}</div></div>`;
+const field=(t,control,c='')=>`<label class="field ${c}"><span>${t}</span>${control}</label>`;
+const input=(id,v='',hint='',extra='')=>`<input id="${id}" value="${esc(v)}" placeholder="${esc(hint)}" ${extra}>`;
+const select=(id,opts,val='',js='')=>`<select id="${id}" onchange="${esc(js)}">${opts.map(x=>{let [k,t]=Array.isArray(x)?x:[x,x];return `<option value="${esc(k)}" ${String(k)===String(val)?'selected':''}>${esc(t)}</option>`}).join('')}</select>`;
+const check=(key,v,t,on=false,js='',dis=false)=>`<label class="check"><input type="checkbox" name="${key}" value="${v}" ${on?'checked':''} onchange="${esc(js)}" ${dis?'disabled':''}>${esc(t)}</label>`;
+const checked=(key,el=document)=>[...el.querySelectorAll(`input[name="${key}"]:checked`)].map(x=>+x.value);
+const value=id=>$(id).value.trim(),pad=n=>String(n).padStart(2,'0');
+const now=()=>{let d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+function osLogo(os,color){
+ return `<svg viewBox="0 0 24 24" class="oslogo" fill="${color||(os==='iOS'?'#263a55':'#12ae85')}">${os==='iOS'?'<path d="M17.1 1c0 2.4-1.9 5-4.5 5 0-2.4 2.1-4.8 4.5-5M20.5 8.5c-3.6 2.2-3 7.2.7 8.4-1.2 3.1-3.2 6.4-5.2 6.1-1.4-.1-2.2-1-3.9-1s-2.8 1.1-4.2 1C5 22.8 1.2 15.7 2.5 11.1 3.4 7.3 6.8 5.7 9.5 6.6c2.3.8 2.6 1 4.8.1 2.5-1 4.9-.3 6.2 1.8Z"/>':'<path d="M2 16a10 10 0 0 1 20 0Z M6 17h12v2H6z"/><path d="m5 3 3 5m11-5-3 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><g fill="white"><circle cx="7.5" cy="12" r="1.1"/><circle cx="16.5" cy="12" r="1.1"/></g>'}</svg>`
+}
+function artwork(os){
+ const android=os==='Android',a=android?'#13bd93':'#3d86fb',b=android?'#96f5cc':'#99d6ff';
+ return `<svg class="osart" viewBox="0 0 162 155" style="color:white"><defs><linearGradient id="${os}" x2=".9" y2="1"><stop stop-color="${b}"/><stop offset=".7" stop-color="${a}"/><stop offset="1" stop-color="${android?'#009e8f':'#245ce3'}"/></linearGradient></defs>
+ ${[1,2,3].map(i=>`<path d="M5 ${105+i*8}l74-34 78 34-78 34z" fill="${a}" fill-opacity=".045" stroke="${a}" stroke-opacity=".22"/>`).join('')}
+ <g transform="translate(44 18) skewY(-14) rotate(7 36 44)"><rect x="5" y="5" width="75" height="81" rx="18" fill="${a}" opacity=".37"/><rect width="75" height="81" rx="18" fill="url(#${os})" stroke="white" stroke-width="1.5"/><path d="M2 46Q34 50 74 8L69 4Q6-5 4 10Z" fill="white" opacity=".12"/><g transform="translate(15 17) scale(1.85)">${osLogo(os,'white').replace('class="oslogo"','width="24" height="24"')}</g></g>
+ <path d="M28 44v11m-5-6h10m99 14v10m-5-5h10" stroke="${a}" opacity=".55" stroke-width="2"/><circle cx="119" cy="14" r="3" fill="${a}" opacity=".45"/></svg>`
+}
+$('scene').innerHTML=`<svg viewBox="0 0 210 125"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c7e3fd"/><stop offset="1" stop-color="#eef6ff"/></linearGradient></defs><circle fill="#e2efff" cx="130" cy="64" r="38"/><path d="M0 85 38 62 68 78 119 43 154 76 193 56 210 69V125H0" fill="url(#sky)"/><path d="M0 99Q42 69 93 87T210 70V125H0" fill="#cadeff" opacity=".68"/>${[[49,49,1],[164,66,.7],[100,73,.48]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#8db9ed"><path d="M-1 0h2l1 63h-4z"/>${[0,120,240].map(a=>`<path transform="rotate(${a})" d="M0 0Q-5-10 0-37L2-7Z"/>`).join('')}<circle r="3"/></g>`).join('')}<path d="M0 100q70-21 121 0t89-3v30H0" fill="#e3f0ff"/><g transform="translate(65 90) skewX(-24)" stroke="#e7f4ff" fill="#9fc3ed">${Array.from({length:18},(_,i)=>`<rect x="${i%6*13}" y="${Math.floor(i/6)*8}" width="13" height="8"/>`).join('')}</g></svg>`;
+const menus=[['版本管理','package'],['消息推送','bell'],['用户管理','users'],['角色管理','shield'],['权限管理','key'],['数据范围','org'],['登录设备','phone'],['操作日志','log']];
+const orgs=['杭州运营中心','上海运营中心','苏州运营中心'];
+const sites=['滨江智慧储能站','钱塘产业园储能站','临港新能源储能站','嘉定综合能源站','苏州工业园储能站','昆山高新储能站'];
+const modules=[['电站监测','查看电站','查看系统','查看电池簇','历史曲线','导出数据'],['运行分析','运营统计','查看报告','下载报告','风险预警'],['告警中心','查看告警','接单处理','转交告警','办结告警','重新打开'],['个人中心','消息中心','运维知识库','修改资料','修改密码']];
+const rights=modules.flatMap(m=>m.slice(1)),requires=[[],[0],[1],[2],[3],[0],[0],[6],[6],[],[9],[10],[10],[12],[],[],[],[]];
+const statusNames=['全部','已发布','灰度中','草稿','已下架'];
+const osList=['Android','iOS'],range=n=>Array.from({length:n},(_,i)=>i);
+function seed(){
+ const roles=[['运维主管','全部运维功能与告警闭环',range(18)],['运维工程师','设备监测与告警处理',range(18).filter(i=>![4,7,13].includes(i))],['安全分析师','运行报告与风险研判',[0,1,2,3,4,5,6,7,8,9,14,15,17]],['站点观察员','只读访问与消息接收',[0,1,2,3,9,14,15]],['运营专员','经营指标和报告查阅',[0,5,6,7,14,17]]].map(([name,desc,perms],id)=>({id,name,desc,perms,enabled:true}));
+ const users='林晓峰 陈雨桐 周明远 赵一宁 王海洋 李若溪 郑志强 刘凯 沈佳怡 吴浩然 孙宇 方俊 唐雪 马欣 朱海涛 徐静 徐文杰 韩子轩 梁舒 胡洋 杨帆 宋晨 许航 叶琪'.split(' ').map((name,id)=>({name,id,phone:'1380000'+String(1200+id),org:id%3,role:id%5,enabled:id!==6&&id!==14,sites:id===0?range(6):id%4===1?[id%3*2]:[id%3*2,id%3*2+1],note:'',last:'2026-12-'+pad(14-Math.floor(id/5))+' '+pad(10-id%5)+':'+pad(42-id)}));
+ const devices=users.slice(0,21).map((u,i)=>({id:i,user:i,os:osList[i%2],model:['小米 15','iPhone 16 Pro','华为 Mate 60','iPhone 15','OPPO Find X8','iPhone 16'][i%6],version:i%5===0?'6.2.0':'6.3.0',active:u.enabled&&i<13,last:u.last}));
+ const versions=[['Android','6.4.0','灰度中',20],['iOS','6.4.0','草稿',0],['Android','6.3.0','已发布',100],['iOS','6.3.0','已发布',100],['Android','6.2.0','已下架',0],['iOS','6.2.0','已下架',0],['Android','6.1.0','已下架',0],['iOS','6.1.0','已下架',0],['Android','6.0.0','已下架',0],['iOS','6.0.0','已下架',0]].map(([os,num,status,percent],id)=>({id,os,num,status,percent,force:id===2||id===4,code:60400-Math.floor(id/2)*100,time:['2026-12-14 09:30','2026-12-14 09:00','2026-12-10 16:20','2026-12-10 15:30','2026-11-16 10:00','2026-11-15 11:00','2026-10-18 15:00','2026-10-17 15:00','2026-09-08 15:00','2026-09-07 15:00'][id],note:id<2?'新增电池簇安全分析报告，优化风险筛选与温度测点分布。':'优化站点监测与告警处置，提升历史曲线加载速度。',url:os==='Android'?'lian-'+num+'.apk':'https://apps.apple.com/cn/app/id000000000',min:os==='Android'?'Android 10':'iOS 15'}));
+ return {roles,users,devices,versions,messages:[{id:1,title:'电池簇分析报告功能上线',content:'在电池簇详情页点击分析报告，可查看最新风险等级和历史趋势。',target:'全部用户',kind:'版本通知',time:'2026-12-10 16:30',status:'已发送',count:22}],logs:[['版本管理','启动灰度','Android 6.4.0 · 20%','2026-12-14 09:30'],['版本管理','新建草稿','iOS 6.4.0','2026-12-14 09:00'],['消息推送','发送通知','电池簇分析报告功能上线','2026-12-10 16:30']]}
+}
+const storageKey='lian-mobile-console-01';
+let db=JSON.parse(localStorage.getItem(storageKey)||'null')||seed(),page=0,tab=0,perPage=8,cursor=1,query={},roleId=0,draft=null,sortKey='',ascending=true,filtered=[],timer;
+const get=(list,id)=>db[list].find(v=>v.id===+id),role=id=>get('roles',id),user=id=>get('users',id),members=id=>db.users.filter(u=>u.role===id);
+const access=u=>u.enabled&&role(u.role)?.enabled,allowed=u=>access(u)?role(u.role).perms:[],online=u=>db.devices.some(d=>d.user===u.id&&d.active);
+const mask=s=>s.slice(0,3)+' **** '+s.slice(-4),nextId=list=>Math.max(0,...db[list].map(v=>v.id))+1;
+const dialog=$('dialog');
+function toast(t){clearTimeout(timer);$('toast').innerHTML=`<div class="toast">${esc(t)}</div>`;timer=setTimeout(()=>$('toast').innerHTML='',2400)}
+function modal(title,k,content,submit,ok='保存',width=590,danger=false){
+ dialog.style.width=`min(${width}px,94vw)`;
+ dialog.innerHTML=`<form><div class="head between"><h2 class="row">${icon(k)}${title}</h2><button type="button" class="close" aria-label="关闭" title="关闭" onclick="dialog.close()">${icon('close')}</button></div><div class="body">${content}</div><footer class="row"><div id="err" role="alert" class="error"></div>${button(submit?'取消':'关闭','dialog.close()','btn')}${submit?`<button class="btn ${danger?'danger':'primary'}">${icon('check')}${ok}</button>`:''}</footer></form>`;
+ dialog.querySelector('form').onsubmit=e=>{e.preventDefault();if(submit)submit()};
+ if(!dialog.open)dialog.showModal();dialog.querySelector('.body').scrollTop=0
+}
+function confirmAction(t,description,fn,danger=false){modal(t,'shield',`<div class="hint ${danger?'warnbox':''}">${description}</div>`,fn,'确认'+t,460,danger)}
+function fail(s){$('err').textContent=s}
+function save(verb,detail){
+ db.devices.forEach(d=>{if(!access(user(d.user)))d.active=false});
+ db.logs.unshift([menus[page][0],verb,detail,now()]);
+ try{localStorage.setItem(storageKey,JSON.stringify(db))}catch{db=JSON.parse(localStorage.getItem(storageKey)||'null')||seed();return fail('本地保存失败，请检查浏览器存储')}
+ draft=null;dialog.close();render();toast(verb+'成功')
+}
+function go(n){
+ if(draft&&JSON.stringify(draft)!==JSON.stringify(role(roleId).perms)&&!confirm('当前权限修改尚未保存，放弃修改并切换页面？'))return;
+ page=n;draft=null;tab=0;cursor=1;query={};sortKey='';document.querySelector('aside').classList.remove('show');render();scrollTo(0,0)
+}
+function help(){
+ modal('移动端管理边界','phone',`<div class="hint">当前管理对象为锂安云 Android 和 iOS 客户端。平台管理员使用电脑端账号操作，移动端用户只获得 App 访问权。</div>${kv('账号体系','独立开通移动端账号，同手机号可区分登录端')}${kv('功能权限','移动端角色决定可见菜单与可执行操作')}${kv('数据权限','按用户分配储能站，覆盖下属系统与电池簇')}${kv('停用账号或角色','关联设备退出，重新启用后需再次登录')}${kv('版本控制','按客户端分别管理全量版本与灰度版本')}<p class="gap muted">本地交互原型使用模拟数据，修改仅保存在当前浏览器。安装包只读取文件名和大小，发布、消息发送和下线均为模拟操作。</p>`)
+}
+$('top').innerHTML=`<span class="env">原型演示</span><button onclick="help()" title="管理说明" aria-label="管理说明">${icon('help')}</button><div class="row"><span class="avatar">赵</span><span class="adminName">赵超 · 平台管理员</span></div>`;
+
+
+const statuses={已发布:'ok',灰度中:'',草稿:'gray',已下架:'gray',已发送:'ok',已撤回:'gray'};
+const statusTag=t=>tag(t,statuses[t]);
+const osText=os=>`<div class="row" style="color:${os==='Android'?'#10ad81':'#253750'}">${osLogo(os)}<span style="color:#304766">${os}</span></div>`;
+function releaseSummary(){
+ const cards=osList.map(os=>{
+ const v=db.versions.find(x=>x.os===os&&x.status==='已发布'),gray=db.versions.find(x=>x.os===os&&x.status==='灰度中');
+ return `<div class="card summary ${os.toLowerCase()}">${artwork(os)}<div class="row name">${osText(os)}${tag('正式版','ok')}</div><div class="version">${v?button('v'+v.num,`versionDetail(${v.id})`,''):'暂无'}</div><small>${v?v.time.slice(0,10)+' 发布':'暂未发布正式版本'}</small><div class="foot">${gray?button('v'+gray.num+'　灰度 '+gray.percent+'% ',`versionDetail(${gray.id})`):v?(v.force?'强制更新':'建议更新')+'　·　'+v.min+' 及以上':'—'}</div></div>`
+ }).join('');
+ const total=db.devices.length,counts={};
+ db.devices.forEach(d=>counts[d.version]=(counts[d.version]||0)+1);
+ let pos=0;
+ const colors=['#216cf1','#35c6ae','#ffbb54','#9b8bff'];
+ const rows=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+ const gradient=rows.map(([,n],i)=>`${colors[i%4]} ${pos}% ${pos+=n/total*100}%`).join(',');
+ return `<div class="summaries">${cards}<div class="card summary"><div class="between"><h3>设备版本分布</h3>${button('查看设备','go(6)')}</div><div class="row donutrow"><div class="donut" style="background:conic-gradient(${gradient})"><div><b>${total}</b><small>接入设备</small></div></div><div class="legend">${rows.map(([num,n],i)=>`<div class="between"><span><i style="background:${colors[i%4]}"></i>v${esc(num)}</span><b>${n} 台</b><span>${(100*n/total).toFixed(1)}%</span></div>`).join('')}</div></div></div></div>`
+}
+const configs=[
+ ['版本号、构建号',['客户端',osList],['更新策略',['建议更新','强制更新']]],
+ ['消息标题、内容',['消息类型',['系统公告','版本通知','运维提醒']]],
+ ['姓名、手机号',['所属组织',orgs],['移动端角色',[]]],
+ ['角色名称、描述'],null,
+ ['姓名、手机号',['所属组织',orgs],['授权站点',sites]],
+ ['姓名、设备型号',['客户端',osList],['设备版本',[]]],
+ ['操作内容、对象',['业务模块',menus.slice(0,7).map(m=>m[0])]]
+];
+const columns=[
+ ['版本号','客户端','构建号','更新策略','发布范围','状态','最近操作时间','操作'],
+ ['消息标题','消息类型','推送范围','接收人数','状态','操作时间','操作'],
+ ['移动端用户','手机号','所属组织','移动端角色','授权站点','账号状态','最近登录','操作'],
+ ['移动端角色','角色说明','关联用户','功能权限','状态','操作'],
+ [],['移动端用户','所属组织','移动端角色','数据范围','授权站点','操作'],
+ ['用户','设备型号','客户端','设备版本','最近登录','会话状态','操作'],
+ ['操作时间','平台操作人','业务模块','操作','对象与变更记录']
+];
+const names=['versions','messages','users','roles','','users','devices','logs'];
+const titles=[statusNames,['全部','已发送','草稿','已撤回'],['全部','已启用','已停用'],['全部','已启用','已停用'],[],['全部','已授权','未授权'],['全部','在线','已退出'],['全部记录']];
+function rowData(v){
+ const r=role(v.role),u=user(v.user);
+ switch(page){
+ case 0:return [v.status,[v.num,v.code],[v.os,v.force?'强制更新':'建议更新']];
+ case 1:return [v.status,[v.title,v.content],[v.kind]];
+ case 2:return [v.enabled?'已启用':'已停用',[v.name,v.phone],[orgs[v.org],r.name]];
+ case 3:return [v.enabled?'已启用':'已停用',[v.name,v.desc],[]];
+ case 5:return [v.sites.length?'已授权':'未授权',[v.name,v.phone],[orgs[v.org],v.sites.map(i=>sites[i])]];
+ case 6:return [v.active?'在线':'已退出',[u.name,v.model,u.phone],[v.os,v.version]];
+ case 7:return ['',[...v,'赵超'],[v[0]]]
+ }
+}
+function filterRows(){
+ return db[names[page]].filter(v=>{
+ const [,keys,values]=rowData(v);
+ return (!query.q||keys.join(' ').toLowerCase().includes(query.q.toLowerCase()))&&values.every((v,i)=>!query[i]||[v].flat().includes(query[i]))
+ })
+}
+function searchRows(reset=false){
+ query=reset?{}:{q:value('query')};if(!reset)configs[page].slice(1).forEach((_,i)=>query[i]=value('f'+i));cursor=1;if(reset)tab=0;render()
+}
+const enabledTag=v=>v.enabled?tag('已启用','ok'):tag('已停用','gray');
+const identity=v=>`<div class="identity"><span class="avatar" style="color:${['#2167c9','#068b75','#8454bf','#ab601d'][v.id%4]};background:${['#e7f1ff','#dff8f1','#efe9ff','#fff0dc'][v.id%4]}">${esc(v.name[0])}</span><span>${esc(v.name)}</span></div>`;
+const actions=(...a)=>`<div class="links">${a.filter(Boolean).join('')}</div>`;
+const versionOps=v=>actions(button('详情',`versionDetail(${v.id})`),v.status==='草稿'&&button('编辑',`versionEdit(${v.id})`),v.status==='草稿'&&button('发布',`publish(${v.id})`),v.status==='灰度中'&&button('调整灰度',`publish(${v.id})`),v.status==='已下架'&&button('恢复分发',`restoreVersion(${v.id})`),v.status==='已下架'&&button('复制新建',`versionEdit(${v.id},true)`),['已发布','灰度中'].includes(v.status)&&button('下架',`offline(${v.id})`,'link red'));
+function cells(v){
+ const id=v.id;
+ if(page===0)return [button('v'+esc(v.num),`versionDetail(${id})`),osText(v.os),v.code,v.force?'<span class="orange">强制更新</span>':'建议更新',v.percent?`<div class="progress"><span class="track"><i style="width:${v.percent}%;background:${v.percent===100?'#32be9f':'#357cff'}"></i></span>${v.percent}%</div>`:'—',statusTag(v.status),v.time,versionOps(v)];
+ if(page===1)return [`<div class="caps">${esc(v.title)}</div>`,v.kind,esc(v.target),v.status==='草稿'?'—':v.count,statusTag(v.status),v.time,actions(button('详情',`messageView(${id})`),v.status==='草稿'?button('编辑发送',`messageEdit(${id})`):v.status==='已发送'?button('撤回',`recall(${id})`,'link red'):button('再次编辑',`messageEdit(${id},true)`))];
+ if(page===2)return [identity(v),mask(v.phone),orgs[v.org],esc(role(v.role).name),button(v.sites.length+' 座',`scopeEdit(${id})`),enabledTag(v),v.last,actions(button('详情',`userView(${id})`),button('编辑',`userEdit(${id})`),button(v.enabled?'停用':'启用',`toggleUser(${id})`,v.enabled?'link red':'link'))];
+ if(page===3)return [esc(v.name),`<div class="caps">${esc(v.desc)}</div>`,button(members(id).length+' 人',`people(${id})`),button(v.perms.length+' / '+rights.length,`permissions(${id})`),enabledTag(v),actions(button('编辑',`roleEdit(${id})`),button('授权',`permissions(${id})`),button('复制',`roleEdit(${id},true)`),button(v.enabled?'停用':'启用',`toggleRole(${id})`,v.enabled?'link red':'link'))];
+ if(page===5)return [identity(v),orgs[v.org],esc(role(v.role).name),v.sites.length===6?tag('全部站点'):v.sites.length?tag('指定站点','ok'):tag('未授权','warn'),`<div class="caps">${v.sites.map(i=>sites[i]).join('、')||'—'}</div>`,actions(button('调整范围',`scopeEdit(${id})`),button('访问预览',`userView(${id})`))];
+ if(page===6)return [identity(user(v.user)),esc(v.model),osText(v.os),'v'+v.version,v.last,v.active?tag('在线','ok'):tag('已退出','gray'),actions(button('详情',`deviceView(${id})`),v.active&&button('强制下线',`signOut(${id})`,'link red'))];
+ return [v[3],'赵超',v[0],esc(v[1]),`<div class="caps" style="max-width:440px">${esc(v[2])}</div>`]
+}
+function listView(){
+ configs[2][2][1]=db.roles.map(r=>r.name);configs[6][2][1]=[...new Set(db.devices.map(d=>d.version))];
+ const rows=filterRows(),ts=titles[page];
+ filtered=rows.filter(v=>!tab||rowData(v)[0]===ts[tab]);
+ if(sortKey)filtered.sort((a,b)=>(ascending?1:-1)*String(a[sortKey]).localeCompare(String(b[sortKey]),'zh-CN',{numeric:true}));
+ const count=Math.max(1,Math.ceil(filtered.length/perPage));cursor=Math.min(count,cursor);
+ const tabs=ts.map((t,i)=>button(`${t}<span>${i?rows.filter(v=>rowData(v)[0]===t).length:rows.length}</span>`,`tab=${i};cursor=1;render()`,tab===i?'current':'')).join('');
+ const tools=field('关键词',input('query',query.q,configs[page][0]))+configs[page].slice(1).map(([t,opts],i)=>field(t,select('f'+i,[['','全部'+t],...opts],query[i]))).join('');
+ const heads=columns[page].map(t=>{const k=({'版本号':'num','构建号':'code','最近操作时间':'time','最近登录':'last','操作时间':page===7?'3':'time'})[t];return `<th>${k?button(t+' '+(sortKey===k?ascending?'↑':'↓':'↕'),`ascending=sortKey==='${k}'?!ascending:false;sortKey='${k}';render()`,''):t}</th>`}).join('');
+ return `<section class="card"><div class="tabs">${tabs}</div><form class="tool" onsubmit="event.preventDefault();searchRows()">${tools}<div class="row"><button class="btn primary">${icon('search')}查询</button>${action('重置','searchRows(true)','reset')}</div></form><div class="scroll"><table><thead><tr>${heads}</tr></thead><tbody>${filtered.slice((cursor-1)*perPage,cursor*perPage).map(v=>'<tr>'+cells(v).map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')}</tbody></table>${filtered.length?'':'<div class="empty">暂无匹配记录，调整筛选条件后重试。</div>'}</div><div class="pager between"><span>共 ${filtered.length} 条记录</span><div class="row">${select('size',[8,15,30].map(n=>[n,n+' 条/页']),perPage,'perPage=+this.value;cursor=1;render()')}<button aria-label="上一页" ${cursor===1?'disabled':''} onclick="cursor--;render()">${icon('left')}</button>${range(count).filter(i=>Math.abs(i+1-cursor)<3).map(i=>button(i+1,`cursor=${i+1};render()`,cursor===i+1?'current':'')).join('')}<button aria-label="下一页" ${cursor===count?'disabled':''} onclick="cursor++;render()">${icon('right')}</button></div></div></section>`
+}
+function summary(){
+ if(page===0)return releaseSummary();
+ const data=[
+ [],[['已发送',db.messages.filter(m=>m.status==='已发送').length,'条'],['草稿',db.messages.filter(m=>m.status==='草稿').length,'条'],['可接收用户',db.users.filter(u=>allowed(u).includes(14)).length,'人']],
+ [['移动端用户',db.users.length,'人'],['可登录用户',db.users.filter(access).length,'人'],['当前在线',db.users.filter(online).length,'人']],
+ [['移动端角色',db.roles.length,'个'],['启用角色',db.roles.filter(r=>r.enabled).length,'个'],['可分配功能',rights.length,'项']],[],
+ [['运营组织',orgs.length,'个'],['储能站',sites.length,'座'],['跨组织授权',db.users.filter(u=>u.sites.some(i=>Math.floor(i/2)!==u.org)).length,'人']],
+ [['已登记设备',db.devices.length,'台'],['在线设备',db.devices.filter(d=>d.active).length,'台'],['已退出',db.devices.filter(d=>!d.active).length,'台']],[]][page];
+ return data.length?`<div class="summaries">${data.map(([label,v,unit],i)=>`<div class="card summary simple"><span class="muted">${label}</span><div class="version">${v}<span>${unit}</span></div><div class="symbol" style="background:${['#eaf4ff','#e2faf3','#f1edff'][i]};color:${['#347bf3','#16ae8b','#8361eb'][i]}">${icon(({1:['send','edit','users'],2:['users','shield','phone'],3:['shield','check','key'],5:['org','home','users'],6:['phone','check','lock']})[page][i])}</div></div>`).join('')}</div>`:''
+}
+function render(){
+ $('navigation').innerHTML=`<div class="asidehead row"><span class="phone">${icon('phone')}</span>移动端管理</div>`+menus.map(([name,k],i)=>([0,2,6].includes(i)?`<div class="group">${i===0?'应用运营':i===2?'账号与授权':'安全审计'}</div>`:'')+button(name,`go(${i})`,'nav '+(page===i?'active':''),k)).join('');
+ const add=[['新建版本','versionEdit()'],['新建推送','messageEdit()'],['新增用户','userEdit()'],['新增角色','roleEdit()']][page];
+ $('main').innerHTML=`<div class="row crumb">${icon('home')} 移动端管理 ${icon('right')}<span>${menus[page][0]}</span></div><div class="title"><h1>${menus[page][0]}</h1><div class="row">${page===4?action('预览权限','previewRole()','eye')+action('保存权限','saveRights()','check',true):action('导出','exportList()','export')+(add?action(...add,'plus',true):'')}</div></div>`+summary()+(page===4?permissionView():listView());if(page===4)document.querySelectorAll('[name=module]').forEach((el,i)=>{const n=modules[i].slice(1).filter(t=>draft.includes(rights.indexOf(t))).length;el.indeterminate=n>0&&!el.checked})
+}
+function exportList(){
+ const rows=filtered.map(v=>cells(v).map(c=>{let el=document.createElement('div');el.innerHTML=c;el.querySelector('.avatar')?.remove();return el.textContent}));
+ const csv=[columns[page],...rows].map(r=>r.slice(0,page===7?r.length:-1).map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.download='移动端-'+menus[page][0]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+
+
+function versionDetail(id){
+ let v=get('versions',id);
+ modal('版本详情','package',`<div class="between">${osText(v.os)}<h2>v${esc(v.num)}</h2>${statusTag(v.status)}</div>`+kv('构建号',v.code)+kv('最低系统',v.min)+kv('更新策略',v.force?'强制更新':'建议更新')+kv('发布范围',v.percent?v.percent+'%':'—')+kv('安装来源',esc(v.url))+kv('最近操作',v.time)+`<h3 class="gap">更新说明</h3><p class="note gap">${esc(v.note)}</p>`+`<div class="gap">${button('预览更新提示',`updatePreview(${id})`)}</div>`)
+}
+function updatePreview(id){
+ let v=get('versions',id);
+ modal('App 更新提示预览','phone',`<div class="preview"><h2>发现新版本 v${esc(v.num)}</h2><small>${v.os} · ${v.min} 及以上</small><p class="gap note">${esc(v.note)}</p><div class="between gap">${v.force?'<small>需更新后继续使用</small>':button('稍后提醒','dialog.close()','btn')}${action('立即更新',`versionDetail(${id})`,'export',true)}</div></div><p class="muted gap">预览按钮返回版本详情。</p>`,null,'',430)
+}
+function versionEdit(id,copy=false){
+ const old=get('versions',id),v=old||{os:'Android',note:'',num:'',url:'',min:'Android 10'};
+ modal(old&&!copy?'编辑版本':'新建版本','package',`<div class="grid">${field('客户端',select('os',osList,v.os,'packageField()'))}${field('版本号',input('num',copy?'':v.num,'例如 6.5.0','required maxlength="18"'))}${field('构建号',input('code',copy?'':v.code,'正整数','type="number" min="1" max="2147483647" required'))}${field('最低系统版本',select('min',[],''))}${field('更新策略',select('force',['建议更新','强制更新'],v.force?'强制更新':'建议更新'),'wide')}<div id="source" class="wide"></div>${field('更新说明',`<textarea required id="note" maxlength="500" placeholder="填写用户在 App 中看到的更新说明">${esc(v.note)}</textarea>`,'wide')}</div><div class="hint gap">保存后进入草稿。可在发布时选择灰度比例或面向该客户端全量发布。</div>`,()=>{
+ const os=value('os'),num=value('num'),code=+value('code'),note=value('note'),file=$('apk')?.files[0];
+ const url=os==='iOS'?value('url'):file?file.name+' · '+(file.size/1048576).toFixed(2)+' MB':value('url');
+ if(!/^\d+\.\d+\.\d+$/.test(num)||!note)return fail('请填写三段式版本号和更新说明');
+ if(os==='iOS'&&!/^https:\/\/apps\.apple\.com\//i.test(url))return fail('请使用 App Store 链接');
+ if(os==='Android'&&!(file?/\.apk$/i.test(file.name):/^https:\/\/.+\.apk(?:\?.*)?$/i.test(url)||old&&!copy&&url===old.url))return fail('请选择 APK 或填写 HTTPS 安装包地址');
+ if(db.versions.some(x=>(copy||x.id!==id)&&x.os===os&&(x.num===num||x.code===code)))return fail('同客户端版本号或构建号重复');
+ const data={os,num,code,force:value('force')==='强制更新',min:value('min'),note,url,time:now(),status:'草稿',percent:0};
+ if(old&&!copy)Object.assign(old,data);else db.versions.unshift({...data,id:nextId('versions')});
+ query={};tab=0;cursor=1;sortKey='';save('保存版本',os+' '+num)
+ },'保存草稿',650);
+ function packageFields(){
+ const os=value('os'),android=os==='Android',min=range(8).map(i=>os+' '+(i+(android?9:12)));
+ $('min').innerHTML=min.map(x=>`<option ${x===(v.os===os?v.min:min[2])?'selected':''}>${x}</option>`).join('');
+ $('source').innerHTML=field(android?'APK 下载地址':'App Store 地址',input('url',!copy&&v.os===os?v.url:'',android?'https://…/app.apk':'https://apps.apple.com/…'))+(android?field('或选择本地 APK（仅读取文件信息）','<input class="file" type="file" id="apk" accept=".apk">','gap'):'')
+ }
+ window.packageField=packageFields;packageFields()
+}
+function publish(id){
+ const v=get('versions',id),same=db.versions.filter(x=>x.os===v.os&&x.id!==id),live=same.find(x=>x.status==='已发布'),gray=same.find(x=>x.status==='灰度中');
+ modal('发布版本','send',`<h2>${v.os} · v${esc(v.num)}</h2><p class="note gap">${esc(v.note)}</p><div class="grid gap">${field('发布方式',select('method',['灰度发布','全量发布'],'灰度发布','releaseHint()'))}${field('灰度比例（%）',input('percent',v.percent||10,'','type="number" required min="1" max="99" oninput="releaseHint()"'))}</div><div id="releaseHint" class="hint gap"></div>`+kv('更新策略',v.force?'强制更新':'建议更新')+kv('当前正式版',live?'v'+live.num:'—'),()=>{
+ const percent=value('method')==='全量发布'?100:+value('percent');
+ if(live&&(v.code<=live.code||v.num.localeCompare(live.num,'en',{numeric:true})<=0))return fail('版本号与构建号均需高于正式版');
+ if(gray&&percent<100)return fail('请先处理现有灰度版本');
+ if(percent===100){for(const x of same)if(x.status==='已发布'||x.status==='灰度中'){x.status='已下架';x.percent=0;x.time=now()}}
+ v.percent=percent;v.status=percent===100?'已发布':'灰度中';v.time=now();tab=0;save('发布版本',v.os+' '+v.num+' · '+percent+'%')
+ },'确认发布');releaseHint()
+}
+function releaseHint(){
+ const full=value('method')==='全量发布';$('percent').disabled=full;
+ $('releaseHint').textContent=full?'向该客户端全部用户开放。原正式版和灰度版将同时下架。':`按设备标识固定分组，覆盖该客户端 ${value('percent')}% 的设备，其余设备继续使用正式版。`
+}
+function restoreVersion(id){
+ const v=get('versions',id);
+ const current=db.versions.filter(x=>x.os===v.os&&['已发布','灰度中'].includes(x.status));
+ modal('恢复历史版本分发','reset',kv('客户端',v.os)+kv('待恢复版本','v'+v.num)+kv('将停止分发',current.map(x=>'v'+x.num+' · '+x.status).join('、')||'无')+kv('更新策略',v.force?'强制更新':'建议更新')+'<div class="hint warnbox gap">仅切换下载入口和更新提示。已安装更高版本的设备会保留现有版本，后续修复需发布更高构建号。</div>'+field('恢复原因',input('restoreReason','','填写本次变更原因','required maxlength="120"'),'gap'),()=>{
+ const reason=value('restoreReason');if(!reason)return fail('请填写恢复原因');
+ current.forEach(x=>Object.assign(x,{status:'已下架',percent:0,time:now()}));
+ Object.assign(v,{status:'已发布',percent:100,time:now()});tab=0;cursor=1;sortKey='';query={};save('恢复分发',v.os+' '+v.num+' · '+reason)
+ },'确认恢复',520,true)
+}
+function offline(id){
+ const v=get('versions',id);
+ confirmAction('下架版本',`${v.os} v${v.num} 将停止分发，已安装用户可以继续使用。${v.status==='已发布'?'该客户端将暂无正式版，可重新创建并发布新版本。':'原正式版继续分发。'}`,()=>{v.status='已下架';v.percent=0;v.time=now();save('下架版本',v.os+' '+v.num)},true)
+}
+function scopeBlock(list){
+ return `<div class="between"><h3>可访问储能站</h3>${button('全选 / 取消','allSites()')}</div><p class="muted" style="margin:5px 0 12px">授权覆盖所选站点下的所有系统与电池簇，允许跨组织选择。</p>${orgs.map((org,i)=>`<div class="box"><div class="between">${check('org',i,org,false,`toggleOrg(${i},this.checked)`)}<small id="count${i}"></small></div><div class="grid" style="margin:9px 0 0 24px">${[i*2,i*2+1].map(s=>check('site',s,sites[s],list.includes(s),'syncSites()')).join('')}</div></div>`).join('')}`
+}
+function syncSites(){
+ document.querySelectorAll('[name=org]').forEach(el=>{
+ let i=+el.value,count=checked('site').filter(s=>Math.floor(s/2)===i).length;
+ el.checked=count===2;el.indeterminate=count===1;$('count'+i).textContent=count+' / 2 座'
+ })
+}
+function toggleOrg(i,v){document.querySelectorAll('[name=site]').forEach(el=>{if(Math.floor(+el.value/2)===i)el.checked=v});syncSites()}
+function allSites(){let v=checked('site').length!==sites.length;orgs.forEach((_,i)=>toggleOrg(i,v))}
+function userEdit(id){
+ const u=user(id)||{name:'',phone:'',org:0,role:3,sites:[],enabled:true,note:''};
+ const roles=db.roles.filter(r=>r.enabled||r.id===u.role&&id!=null);
+ modal(id==null?'新增移动端用户':'编辑移动端用户','users',`<div class="grid">${field('姓名',input('uname',u.name,'输入姓名','required maxlength="20"'))}${field('登录手机号',input('phone',u.phone,'11 位手机号','required maxlength="11" inputmode="numeric"'))}${field('所属组织',select('orgId',orgs.map((t,i)=>[i,t]),u.org))}${field('移动端角色',select('role',roles.map(r=>[r.id,r.name+(r.enabled?'':'（停用）')]),u.role))}${field('账号状态',select('status',['启用','停用'],u.enabled?'启用':'停用'))}${field('备注',input('note',u.note,'选填','maxlength="80"'))}</div><div class="gap">${scopeBlock(u.sites)}</div><div class="hint gap">仅开通 App 访问。首次使用手机验证码登录，可在 App 内设置密码。修改手机号、角色或站点范围将使现有会话失效。</div>`,()=>{
+ const name=value('uname'),phone=value('phone'),r=+value('role'),list=checked('site');
+ if(!name||!/^1[3-9]\d{9}$/.test(phone))return fail('请输入有效姓名和手机号');
+ if(db.users.some(x=>x.id!==id&&x.phone===phone))return fail('该手机号已有移动端账号');
+ if(!roles.length||!role(r))return fail('请先启用一个移动端角色');
+ const data={name,phone,role:r,org:+value('orgId'),enabled:value('status')==='启用',note:value('note'),sites:list};
+ if(id!=null){if(phone!==u.phone||r!==u.role||String(list)!==String(u.sites))revoke(id);Object.assign(u,data)}
+ else db.users.unshift({...data,id:nextId('users'),last:'—'});
+ query={};tab=0;cursor=1;save(id==null?'新增用户':'编辑用户',name+' · '+role(r).name+' · '+list.length+' 座站点')
+ },'保存',670);syncSites()
+}
+function revoke(id){db.devices.filter(d=>d.user===id).forEach(d=>d.active=false)}
+function scopeEdit(id){
+ const u=user(id);
+ modal('调整数据范围','org',`<div class="hint">${esc(u.name)}　·　${esc(role(u.role).name)}　·　${orgs[u.org]}<br>清空范围后将无法查看站点业务数据，保存变更后须重新登录。</div><div class="gap">${scopeBlock(u.sites)}</div>`,()=>{
+ let list=checked('site');if(String(list)!==String(u.sites))revoke(id);
+ u.sites=list;save('调整数据范围',u.name+' · '+(u.sites.map(i=>sites[i]).join('、')||'无站点'))
+ },'保存范围',610);syncSites()
+}
+function preview(perms,list,enabled=true){
+ const entries=[['电站',0],['告警',9],['报告',6],['我的',null]].filter(([,i])=>i===null||perms.includes(i));
+ return `<div class="preview"><div class="between"><b>锂安云</b><small>App 访问预览</small></div>${enabled?`<div class="box gap"><small>可见储能站</small><h2>${perms.includes(0)?list.length:0} 座</h2></div>${perms.includes(0)?list.slice(0,3).map(i=>`<div class="item">${sites[i]}</div>`).join(''):''}${list.length>3&&perms.includes(0)?'<small>另有 '+(list.length-3)+' 座</small>':''}<div class="between gap">${entries.map(([t])=>`<em>${t}</em>`).join('')}</div>`:'<p class="gap">当前账号或角色已停用，无法登录。</p>'}</div>`
+}
+function userView(id){
+ const u=user(id),r=role(u.role);
+ modal('用户详情与有效权限','users',`<div class="grid"><div>${identity(u)}${kv('登录手机号',mask(u.phone))}${kv('所属组织',orgs[u.org])}${kv('移动端角色',esc(r.name))}${kv('当前会话',online(u)?'在线':'离线')}${kv('备注',esc(u.note||'—'))}</div>${preview(allowed(u),u.sites,access(u))}</div><h3 class="gap">授权站点</h3><p class="muted">${u.sites.map(i=>sites[i]).join('、')||'未分配'}</p><h3 class="gap">有效功能权限</h3><div class="chiplist gap">${allowed(u).map(i=>tag(rights[i])).join('')||'暂无权限'}</div>`,null,'',720)
+}
+function toggleUser(id){
+ let u=user(id),t=u.enabled?'停用':'启用';
+ confirmAction(t+'账号',`${esc(u.name)} · ${mask(u.phone)}<br>${u.enabled?'立即退出全部移动设备，并禁止 App 登录。':'恢复移动端账号，访问范围依照当前角色和站点授权。'}`,()=>{u.enabled=!u.enabled;save(t+'账号',u.name)},u.enabled)
+}
+function people(id){
+ modal('关联用户','users',`<h3>${esc(role(id).name)} · ${members(id).length} 人</h3>`+(members(id).map(u=>`<div class="item between">${identity(u)}<small>${orgs[u.org]}</small>${button('查看',`userView(${u.id})`)}</div>`).join('')||'<p class="empty">尚未分配该角色</p>'))
+}
+function roleEdit(id,copy=false){
+ const r=role(id);
+ modal(copy?'复制角色':r?'编辑角色':'新增移动端角色','shield',`<div class="stack">${field('角色名称',input('rname',r?r.name+(copy?'副本':''):'','例如 区域巡检员','required maxlength="22"'))}${field('角色说明',`<textarea id="desc" maxlength="120">${esc(r?.desc||'')}</textarea>`)}<div class="hint">${copy?'复制功能权限，用户与站点授权独立分配。':r?'该角色关联 '+members(id).length+' 名移动端用户。':'新增角色默认无业务权限，保存后进入权限管理。'}</div></div>`,()=>{
+ let name=value('rname'),desc=value('desc');if(!name||db.roles.some(x=>x.name===name&&(copy||x.id!==id)))return fail('名称为空或已存在');
+ if(r&&!copy){Object.assign(r,{name,desc});save('编辑角色',name)}
+ else{let rid=nextId('roles');db.roles.push({id:rid,name,desc,enabled:true,perms:copy?[...r.perms]:[]});save(copy?'复制角色':'新增角色',name);permissions(rid)}
+ })
+}
+function toggleRole(id){
+ const r=role(id),t=r.enabled?'停用':'启用';
+ confirmAction(t+'角色',`${esc(r.name)} · 关联 ${members(id).length} 人。${r.enabled?'关联用户将退出 App 并失去访问权限。':'已启用的关联账号将恢复角色权限。'}`,()=>{r.enabled=!r.enabled;save(t+'角色',r.name)},r.enabled)
+}
+function permissions(id){roleId=id;go(4)}
+function permit(i,on){
+ if(on){requires[i].forEach(parent=>permit(parent,true));if(!draft.includes(i))draft.push(i)}
+ else{draft=draft.filter(x=>x!==i);requires.forEach((deps,j)=>{if(deps.includes(i))permit(j,false)})}
+ draft.sort((a,b)=>a-b)
+}
+function setPermissions(indices,on){indices.forEach(i=>permit(i,on));render()}
+function switchRole(id){if(String(draft)!==String(role(roleId).perms)&&!confirm('切换角色将放弃未保存的权限修改，继续吗？'))return;roleId=id;draft=null;render()}
+function effectiveMenu(){
+ const r=role(roleId),users=members(roleId),sample=users.find(access);
+ const chosen=sample?sample.sites:[0,1];
+ return '<div class="card pad gap"><div class="between wrap"><h2>授权效果</h2>'+tag('实时预览')+'</div><div class="result gap">'+preview(draft,chosen,r.enabled)+'<div class="grow"><h3>'+esc(sample?sample.name+' · '+orgs[sample.org]:'示例账号')+'</h3><p class="muted gap">当前角色关联 '+users.length+' 人，保存后 '+users.filter(online).length+' 人需要重新登录。</p>'+kv('可查看的站点',draft.includes(0)&&r.enabled?chosen.map(i=>sites[i]).join('、')||'未分配':'暂无访问权限')+kv('告警处置',r.enabled?draft.filter(i=>i>9&&i<=13).map(i=>rights[i]).join('、')||'无':'角色已停用')+kv('数据导出',r.enabled&&draft.includes(4)?'允许':'禁止')+kv('下载报告',r.enabled&&draft.includes(7)?'允许':'禁止')+'</div></div></div>'
+}
+function permissionView(){
+ const r=role(roleId);draft??=[...r.perms];
+ return `<div class="split"><div class="card roles">${db.roles.map(x=>button(esc(x.name)+`<small>${members(x.id).length} 人 · ${x.enabled?'已启用':'已停用'}</small>`,`switchRole(${x.id})`,'role '+(x.id===roleId?'active':''))).join('')}</div>
+ <div class="card"><div class="pad between wrap"><div><h2>${esc(r.name)}</h2><small>已选 ${draft.length} / ${rights.length} 项　${String(draft)!==String(r.perms)?'有未保存的修改':''}</small></div><div class="row">${button('全部选择','setPermissions(range(rights.length),true)')}${button('清空','setPermissions(range(rights.length),false)')}${button('撤销修改','draft=null;render()')}</div></div><div class="grouphead">App 功能权限</div>${modules.map(([name,...items])=>{
+ const idx=items.map(t=>rights.indexOf(t));
+ return `<div class="permission">${check('module',idx[0],name,idx.every(i=>draft.includes(i)),`setPermissions([${idx}],this.checked)`)}<div class="row wrap">${items.map((t,j)=>check('permission',idx[j],t,draft.includes(idx[j]),`setPermissions([${idx[j]}],this.checked)`)).join('')}</div></div>`
+ }).join('')}<div class="pad"><div class="hint">勾选操作权限会自动选中前置查看权限，取消前置项会同步取消依赖项。站点可见范围在「数据范围」中按用户设置。</div></div></div></div>${effectiveMenu()}`
+}
+function saveRights(){
+ const r=role(roleId),added=draft.filter(i=>!r.perms.includes(i)),removed=r.perms.filter(i=>!draft.includes(i));
+ if(!added.length&&!removed.length)return toast('当前权限已是最新');
+ confirmAction('保存权限',`${esc(r.name)} · ${members(roleId).length} 名关联用户需重新登录。<br>新增　${added.map(i=>rights[i]).join('、')||'无'}<br>取消　${removed.map(i=>rights[i]).join('、')||'无'}`,()=>{
+ r.perms=[...draft];members(r.id).forEach(u=>revoke(u.id));save('更新权限',r.name+' · 新增 '+(added.map(i=>rights[i]).join('、')||'无')+' · 取消 '+(removed.map(i=>rights[i]).join('、')||'无'))
+ })
+}
+function previewRole(){
+ const r=role(roleId);
+ modal('角色权限预览','eye',preview(draft,[0,1],r.enabled)+`<p class="muted gap">以分配 2 座储能站的用户为例，按当前勾选项预览。</p><div class="chiplist gap">${draft.map(i=>tag(rights[i])).join('')}</div>`)
+}
+
+
+function deviceView(id){
+ const d=get('devices',id),u=user(d.user);
+ modal('登录设备详情','phone',identity(u)+kv('设备型号',d.model)+kv('客户端',d.os)+kv('应用版本',d.version)+kv('最近登录',d.last)+kv('会话状态',d.active?'在线':'已退出')+kv('所属组织',orgs[u.org])+kv('移动端角色',esc(role(u.role).name)))
+}
+function signOut(id){
+ const d=get('devices',id),u=user(d.user);
+ confirmAction('下线',`${esc(u.name)} 的 ${d.model} 将退出当前会话，账号仍可重新登录。`,()=>{d.active=false;save('强制下线',u.name+' · '+d.model)},true)
+}
+function audience(target){
+ return db.users.filter(u=>allowed(u).includes(14)&&(target==='all'||target==='o'+u.org||target==='r'+u.role))
+}
+function messageEdit(id,copy=false){
+ const v=get('messages',id),opts=[['all','全部用户'],...orgs.map((o,i)=>['o'+i,o]),...db.roles.map(r=>['r'+r.id,'角色 · '+r.name])];
+ modal('编辑移动端推送','bell',`<div class="grid">${field('消息类型',select('kind',configs[1][1][1],v?.kind))}${field('推送范围',select('target',opts,v?.targetKey||'all','audienceHint()'))}${field('消息标题',input('msg',v?.title,'输入消息标题','required maxlength="45"'),'wide')}${field('消息内容',`<textarea id="content" required maxlength="500" placeholder="输入正文">${esc(v?.content||'')}</textarea>`,'wide')}${field('发送方式',select('delivery',['保存草稿','立即发送'],'保存草稿','audienceHint()'),'wide')}<div id="aud" class="hint wide"></div></div>`,()=>{
+ const targetKey=value('target'),title=value('msg'),content=value('content'),count=audience(targetKey).length,send=value('delivery')==='立即发送';
+ if(!title||!content)return fail('请填写标题和内容');if(send&&!count)return fail('当前范围没有可接收用户');
+ const msg={title,content,count,targetKey,target:opts.find(x=>x[0]===targetKey)[1],kind:value('kind'),status:send?'已发送':'草稿',time:now()};
+ const commit=()=>{if(v&&!copy)Object.assign(v,msg);else db.messages.unshift({...msg,id:nextId('messages')});query={};cursor=1;tab=0;save(send?'发送通知':'保存草稿',title+' · '+msg.target)};
+ if(send){if(confirm(`向「${msg.target}」的 ${count} 名用户模拟发送「${title}」？`))commit()}else commit()
+ },'确认');audienceHint()
+}
+function audienceHint(){$('aud').textContent=`${audience(value('target')).length} 人可接收。仅统计账号和角色已启用且具有消息中心权限的用户。`}
+function messageView(id){
+ const m=get('messages',id);modal('消息详情','bell',`<h2 class="note">${esc(m.title)}</h2><p class="note gap">${esc(m.content)}</p>`+kv('推送范围',esc(m.target))+kv('接收人数',m.status==='草稿'?'—':m.count)+kv('状态',m.status)+kv('操作时间',m.time))
+}
+function recall(id){
+ const v=get('messages',id);confirmAction('撤回',`从 ${v.count} 名用户的消息中心撤回「${esc(v.title)}」。已阅读的内容可能已被查看。`,()=>{v.status='已撤回';v.time=now();save('撤回通知',v.title)},true)
+}
+window.addEventListener('storage',e=>{if(e.key===storageKey&&e.newValue){if(dialog.open)dialog.close();draft=null;db=JSON.parse(e.newValue);render();toast('已同步其他标签页的修改')}});
+render()
+
+</script></body></html>
